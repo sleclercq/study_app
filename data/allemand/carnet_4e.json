@@ -6,10 +6,16 @@
     "rangées dans data/_sources/allemand/carnets_4e/). C'est la liste du cours : c'est elle qui sert",
     "pour les contrôles. Le rattrapage de 6e-5e est dans rattrapage_6e_5e.json.",
     "",
+    "Ajout du 14/11/2026 : photos data/_sources/allemand/4e/IMG_6170 et IMG_6171 (un seul",
+    "carnet). La fin des événements sportifs (compétition, tournoi... médaille) et un thème",
+    "nouveau « Im Wettkampf ». Les mots déjà présents (l'ambiance, l'athlète, le participant,",
+    "l'équipe, le spectateur, perdre) n'ont pas été recopiés.",
+    "",
     "Le champ _carnet n'est pas lu par l'application, il documente l'origine :",
     "  les deux = present dans les deux carnets",
     "  jumeau1  = seulement photos IMG_5787 a IMG_5790",
     "  jumeau2  = seulement photos IMG_5791 a IMG_5794",
+    "  IMG_6170-6171 = ajout du 14/11/2026 (un _note signale ce qui a été corrigé)",
     "Tout est conserve, meme ce qui n'est que dans un seul carnet.",
     "",
     "CHOIX DE TRANSCRIPTION",
@@ -521,6 +527,51 @@
       "forms": []
     },
     {
+      "theme": "Sportveranstaltungen - Les événements sportifs",
+      "source": "la compétition",
+      "canonical": "der Wettkampf",
+      "_carnet": "IMG_6170-6171",
+      "forms": []
+    },
+    {
+      "theme": "Sportveranstaltungen - Les événements sportifs",
+      "source": "le tournoi",
+      "canonical": "das Turnier",
+      "_carnet": "IMG_6170-6171",
+      "forms": []
+    },
+    {
+      "theme": "Sportveranstaltungen - Les événements sportifs",
+      "source": "le championnat",
+      "canonical": "die Meisterschaft",
+      "_carnet": "IMG_6170-6171",
+      "forms": []
+    },
+    {
+      "theme": "Sportveranstaltungen - Les événements sportifs",
+      "source": "la finale",
+      "canonical": "das Finale",
+      "_carnet": "IMG_6170-6171",
+      "forms": []
+    },
+    {
+      "theme": "Sportveranstaltungen - Les événements sportifs",
+      "source": "la coupe",
+      "canonical": "der Pokal",
+      "_carnet": "IMG_6170-6171",
+      "alt_source": [
+        "le trophée"
+      ],
+      "forms": []
+    },
+    {
+      "theme": "Sportveranstaltungen - Les événements sportifs",
+      "source": "la médaille",
+      "canonical": "die Medaille",
+      "_carnet": "IMG_6170-6171",
+      "forms": []
+    },
+    {
       "theme": "Orte und Wörter - Lieux et mots divers",
       "source": "l'artiste",
       "canonical": "der Künstler",
@@ -650,6 +701,80 @@
       "source": "comment",
       "canonical": "wie",
       "_carnet": "les deux",
+      "forms": []
+    },
+    {
+      "theme": "Im Wettkampf - Pendant la compétition",
+      "source": "gagner",
+      "canonical": "gewinnen",
+      "_carnet": "IMG_6170-6171",
+      "forms": []
+    },
+    {
+      "theme": "Im Wettkampf - Pendant la compétition",
+      "source": "se battre",
+      "canonical": "kämpfen",
+      "_carnet": "IMG_6170-6171",
+      "alt_source": [
+        "lutter"
+      ],
+      "forms": []
+    },
+    {
+      "theme": "Im Wettkampf - Pendant la compétition",
+      "source": "transpirer",
+      "canonical": "schwitzen",
+      "_carnet": "IMG_6170-6171",
+      "alt_source": [
+        "la transpiration",
+        "suer"
+      ],
+      "_note": "Le carnet écrit « Transpiration » ; schwitzen est le verbe : transpirer.",
+      "forms": []
+    },
+    {
+      "theme": "Im Wettkampf - Pendant la compétition",
+      "source": "tenir bon",
+      "canonical": "durchhalten",
+      "_carnet": "IMG_6170-6171",
+      "alt_source": [
+        "tenir le coup",
+        "tenir",
+        "persévérer"
+      ],
+      "_note": "Le carnet écrit « Froid » en face de durchhalten, faux : durchhalten = tenir bon, tenir le coup.",
+      "forms": []
+    },
+    {
+      "theme": "Im Wettkampf - Pendant la compétition",
+      "source": "se concentrer",
+      "canonical": "sich konzentrieren",
+      "_carnet": "IMG_6170-6171",
+      "alt_target": [
+        "konzentrieren"
+      ],
+      "forms": []
+    },
+    {
+      "theme": "Im Wettkampf - Pendant la compétition",
+      "source": "réagir",
+      "canonical": "reagieren",
+      "_carnet": "IMG_6170-6171",
+      "forms": []
+    },
+    {
+      "theme": "Im Wettkampf - Pendant la compétition",
+      "source": "faire des efforts",
+      "canonical": "sich anstrengen",
+      "_carnet": "IMG_6170-6171",
+      "alt_source": [
+        "s'efforcer",
+        "se donner du mal"
+      ],
+      "alt_target": [
+        "anstrengen"
+      ],
+      "_note": "Le français du carnet est illisible (« S.R » au stylo rouge) : traduction usuelle de sich anstrengen.",
       "forms": []
     }
   ]

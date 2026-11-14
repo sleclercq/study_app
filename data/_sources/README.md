@@ -13,6 +13,8 @@ allemand/
     carnets_4e/2026-09-20/
         jumeau1/  IMG_5787..5790           chapitre sport, carnet du 1er jumeau
         jumeau2/  IMG_5791..5794           chapitre sport, carnet du 2e jumeau
+    4e/IMG_6170..6171                   ajout du 14/11/2026 (un carnet) : fin des événements sportifs,
+                                       thème « Im Wettkampf » = allemand/carnet_4e.json
     manuel_fantastisch_neu/
         1re_annee_6e/lexique_1..3.pdf      lexique allemand-français de 6e
         2e_annee_5e/lexique_1..3.pdf       lexique allemand-français de 5e
