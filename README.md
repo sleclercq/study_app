@@ -49,6 +49,8 @@ python3 tools/check_qcm.py
 | 4e | Anglais - Verbes irréguliers de 4e | les verbes surlignés de la fiche |
 | 4e | Histoire - Le cours | flashcards du cahier : la question, la réponse, « tu avais la bonne réponse ? » ; les cartes ratées reviennent à la série suivante |
 | 4e | Latin - Vocabulaire chthonien | l'encadré de la séquence 3 (Catabase), 20 mots dans les deux sens ; le nominatif suffit, l'énoncé complet est montré à la correction |
+| 4e | SVT - Les séismes : le schéma | le schéma de l'activité 3 sans ses légendes, des numéros à la place : l'enfant écrit les 9 légendes, 3 essais avec indices |
+| 4e | SVT - Les séismes : QCM | 49 questions à 5 réponses sur la correction de l'activité 3 et le bilan : sismographe, sismogrammes, épicentre, foyer, schéma |
 | 1re | NSI - Introduction à Python | QCM à 5 réponses, 309 questions par chapitre : cours, « que donne ce code », « quel code donne ce résultat » |
 | 1re | Géographie - La métropolisation : définitions | 31 flashcards : le mot, on cherche la définition dans sa tête, puis la réponse du cahier |
 | 1re | Géographie - La métropolisation : QCM | 183 questions à 5 réponses sur tout le chapitre : chiffres, classements, carte des mégapoles, exemples |
@@ -61,6 +63,8 @@ python3 tools/check_qcm.py
 | 5e | Français - Conjugaison | dire, pouvoir, voir aux quatre modes |
 
 Ajouter un exercice = déposer un fichier JSON dans `data/<matière>/` et pousser.
+Un schéma à légender (`kind: "schema"`) a aussi son image à côté du JSON : voir
+`data/svt/seismes_schema.json`.
 Voir `CLAUDE.md`.
 
 ## L'appli Mac d'origine

@@ -15,6 +15,8 @@ What it does:
     broken site (the version already online then simply stays);
   - writes _site/exercises.json: every exercise with only the fields the site
     reads (the "_notes", "_carnet"... documentation fields stay in the repo);
+  - copies the images of the "schema" exercises (a diagram to label) into
+    _site/images/, a content hash on their URL;
   - copies web/ and stamps a build id on the file names, so that a phone never
     mixes the files of two publications.
 
@@ -58,8 +60,11 @@ META_DEFAULTS = {
     "reverse_prompt": "",
     "form_prompt": "",
 }
+# Only for kind "schema" (a diagram to label).
+SCHEMA_META = {"schema_prompt": "", "image_alt": ""}
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".svg"}
 
-KINDS = {"forms", "triple", "vocab", "leitner", "sentences", "accord_pp", "qcm", "flashcard"}
+KINDS = {"forms", "triple", "vocab", "leitner", "sentences", "accord_pp", "qcm", "flashcard", "schema"}
 ACCORD_CASES = {"sans_auxiliaire", "avec_etre", "avoir_cod_apres", "avoir_cod_avant"}
 TRIPLE_LABELS = {"base verbale", "prétérit", "participe passé"}
 QCM_TYPES = {"cours", "resultat", "code"}
@@ -79,7 +84,7 @@ def exercise_files(data_dir: Path) -> list:
     )
 
 
-def check_exercise(exercise, where: str) -> list:
+def check_exercise(exercise, where: str, path: Path = None) -> list:
     """Problems that would break the exercise on the site (empty list = fine)."""
     if not isinstance(exercise, dict):
         return [f"{where} : le fichier doit contenir un objet JSON {{...}}."]
@@ -122,6 +127,10 @@ def check_exercise(exercise, where: str) -> list:
             errors.extend(check_qcm_question(word, at))
         if kind == "flashcard":
             errors.extend(check_flashcard(word, at))
+        if kind == "schema":
+            errors.extend(check_schema_label(word, at))
+    if kind == "schema":
+        errors.extend(check_schema(exercise, words, where, path))
     if kind in ("qcm", "flashcard"):
         keys = [qcm_key(word) for word in words if isinstance(word, dict)]
         for key in sorted({key for key in keys if keys.count(key) > 1}):
@@ -169,6 +178,46 @@ def check_flashcard(word: dict, at: str) -> list:
     return [f'{at} : {what} ("{key}") est vide.'
             for key, what in (("source", "la question"), ("canonical", "la réponse"))
             if isinstance(word.get(key), str) and not word[key].strip()]
+
+
+def check_schema_label(word: dict, at: str) -> list:
+    """A number on the diagram, the label to write, and where the number sits."""
+    errors = [f'{at} : {what} ("{key}") est vide.'
+              for key, what in (("source", "le numéro"), ("canonical", "la légende"))
+              if isinstance(word.get(key), str) and not word[key].strip()]
+    for key in ("x", "y"):
+        value = word.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
+            errors.append(f'{at} : "{key}" doit être un nombre entre 0 et 1 '
+                          "(la place du numéro, en fraction de la largeur ou de la hauteur de l'image).")
+    return errors
+
+
+def schema_image(exercise: dict, path: Path) -> Path:
+    """The image file of a schema exercise: its "image" is relative to the JSON file."""
+    return (path.parent / exercise["image"]).resolve()
+
+
+def check_schema(exercise: dict, words: list, where: str, path: Path) -> list:
+    """The image exists inside data/, and every number is written once."""
+    errors = []
+    image = exercise.get("image")
+    if not isinstance(image, str) or not image.strip():
+        errors.append(f'{where} : "image" manquant (le schéma, chemin relatif au fichier JSON).')
+    elif path is not None:
+        file = schema_image(exercise, path)
+        if not file.is_relative_to(DATA_DIR) or not file.is_file():
+            errors.append(f"{where} : image « {image} » introuvable dans data/.")
+        elif file.suffix.lower() not in IMAGE_SUFFIXES:
+            errors.append(f"{where} : image « {image} » : format non publié "
+                          f"(attendu : {', '.join(sorted(IMAGE_SUFFIXES))}).")
+    for key in SCHEMA_META:
+        if not isinstance(exercise.get(key, ""), str):
+            errors.append(f'{where} : "{key}" doit être un texte.')
+    numbers = [w.get("source") for w in words if isinstance(w, dict)]
+    for number in sorted({n for n in numbers if numbers.count(n) > 1}, key=str):
+        errors.append(f"{where} : le numéro « {number} » est en double sur le schéma.")
+    return errors
 
 
 def cod_found(sentence: str, cod: str) -> bool:
@@ -242,12 +291,17 @@ def slim_word(word: dict) -> dict:
     for key in QCM_FIELDS:
         if word.get(key):
             out[key] = word[key]
+    for key in ("x", "y"):
+        if key in word:
+            out[key] = word[key]
     return out
 
 
 def load_exercises(data_dir: Path):
-    """(exercises for the site, errors, warnings)."""
-    exercises, errors, warnings = [], [], []
+    """(exercises for the site, errors, warnings, images to publish).
+
+    images: {published path under _site/: source file}."""
+    exercises, errors, warnings, images = [], [], [], {}
     slugs = {}
     for path in exercise_files(data_dir):
         where = str(path.relative_to(data_dir.parent))
@@ -256,7 +310,7 @@ def load_exercises(data_dir: Path):
         except json.JSONDecodeError as error:
             errors.append(f"{where} : JSON invalide, ligne {error.lineno} colonne {error.colno} ({error.msg}).")
             continue
-        problems = check_exercise(exercise, where)
+        problems = check_exercise(exercise, where, path)
         if problems:
             errors.extend(problems)
             continue
@@ -272,9 +326,17 @@ def load_exercises(data_dir: Path):
             value = exercise.get(key)
             site_exercise[key] = default if value is None else value
         site_exercise["button_label"] = site_exercise["button_label"] or exercise["name"]
+        if site_exercise["kind"] == "schema":
+            for key, default in SCHEMA_META.items():
+                site_exercise[key] = exercise.get(key) or default
+            file = schema_image(exercise, path)
+            published = "images/" + file.relative_to(data_dir.resolve()).as_posix()
+            images[published] = file
+            # The hash changes the URL when the image changes: never an old copy.
+            site_exercise["image"] = f"{published}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:10]}"
         site_exercise["words"] = [slim_word(word) for word in exercise["words"]]
         exercises.append(site_exercise)
-    return exercises, errors, warnings
+    return exercises, errors, warnings, images
 
 
 def stamp(text: str, suffix: str, build: str) -> str:
@@ -288,7 +350,7 @@ def stamp(text: str, suffix: str, build: str) -> str:
 
 
 def build(out: Path) -> str:
-    exercises, errors, warnings = load_exercises(DATA_DIR)
+    exercises, errors, warnings, images = load_exercises(DATA_DIR)
     for warning in warnings:
         print(f"attention : {warning}")
     if errors:
@@ -322,6 +384,10 @@ def build(out: Path) -> str:
             target.write_text(stamp(path.read_text(encoding="utf-8"), path.suffix, build_id), encoding="utf-8")
         else:
             shutil.copyfile(path, target)
+    for published, file in images.items():
+        target = out / published
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, target)
     (out / "exercises.json").write_text(
         json.dumps({"build": build_id, "exercises": exercises}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",

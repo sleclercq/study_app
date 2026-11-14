@@ -32,6 +32,7 @@ const BUILDERS = {
   accord_pp: (ex) => engine.buildAccordQuestions(ex),
   qcm: (ex) => engine.buildQcmQuestions(ex, null, {}, { size: ex.words.length }),
   flashcard: (ex) => engine.buildFlashcardQuestions(ex, null, {}, { size: ex.words.length }),
+  schema: (ex) => engine.buildSchemaQuestions(ex),
 };
 
 test("fill: template, fallback, unknown placeholder", () => {
@@ -48,6 +49,8 @@ test("every exercise of data/ gives complete questions", () => {
     for (const q of questions) {
       if (q.type === "english_irregular") {
         assert.ok(q.source && q.base && q.preterit && q.past_participle, `${exercise.slug}: ${q.source}`);
+      } else if (q.type === "schema") {
+        assert.ok(q.prompt && q.image && q.labels.length, exercise.slug);
       } else {
         assert.ok(q.prompt && q.answer, `${exercise.slug}: ${JSON.stringify(q)}`);
         assert.ok(!/\{\w*\}/.test(q.prompt), `${exercise.slug}: placeholder left in ${q.prompt}`);
@@ -353,4 +356,24 @@ test("flashcard: the cards not known come back in the next series, mixed with th
   engine.recordQcm(fresh, keys[0], false);
   const firsts = new Set(Array.from({ length: 50 }, () => engine.buildFlashcardQuestions(exercise, null, fresh)[0].word_key));
   assert.ok(firsts.size > 1);
+});
+
+test("schema: one question, every label with its number, its answers and its place", () => {
+  const schemas = exercises.filter((e) => e.kind === "schema");
+  assert.ok(schemas.length >= 1);
+  for (const exercise of schemas) {
+    const [question, ...rest] = engine.buildSchemaQuestions(exercise);
+    assert.equal(rest.length, 0, exercise.slug);
+    assert.equal(question.labels.length, exercise.words.length, exercise.slug);
+    const numbers = new Set();
+    for (const label of question.labels) {
+      assert.ok(label.number && label.answer, `${exercise.slug}: ${JSON.stringify(label)}`);
+      assert.equal(label.accepted[0], label.answer);
+      assert.ok(label.x >= 0 && label.x <= 1 && label.y >= 0 && label.y <= 1, `${exercise.slug} n°${label.number}`);
+      assert.ok(!numbers.has(label.number), `${exercise.slug}: n°${label.number} en double`);
+      numbers.add(label.number);
+    }
+  }
+  const seismes = engine.buildSchemaQuestions(bySlug("svt_4e_seismes_schema"))[0];
+  assert.deepEqual(seismes.labels.find((l) => l.number === "9").accepted, ["Foyer", "Foyer sismique"]);
 });

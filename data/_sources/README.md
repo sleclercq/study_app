@@ -32,6 +32,11 @@ geographie/specs_metropolisation.md    la leçon transcrite, les doutes du cahie
 svt/1re/IMG_2532..2538                 cours de SVT, chapitre 3 (la cellule vivante), annoté au crayon
                                        = svt/cellule_vivante.json et cellule_vivante_qcm.json
 svt/specs_cellule_vivante.md           le relevé des marques au crayon, page par page, et les décisions prises
+svt/4e/IMG_6165..6168                  SVT 4e, activité 3 « Les séismes » : l'énoncé, le cahier (réponses de
+                                       l'élève puis la correction), le schéma légendé
+                                       = svt/seismes_qcm.json et seismes_schema.json (+ seismes_schema.jpg)
+svt/specs_seismes.md                   la correction transcrite, les décisions, comment refaire le schéma vierge
+svt/effacer_legendes_seismes.py        efface les légendes de IMG_6168 -> svt/seismes_schema.jpg
 ```
 
 Convention : un dossier par matière ; pour les carnets, un dossier daté par

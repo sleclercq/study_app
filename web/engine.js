@@ -274,6 +274,36 @@ export function buildFlashcardQuestions(exercise, enabledKeys = null, progress =
 }
 
 // ---------------------------------------------------------------------------
+// Schema: a diagram whose labels were erased, the child writes them back
+// ---------------------------------------------------------------------------
+//
+//   The exercise has an `image` (published by tools/build_site.py) and each
+//   word is one label: `source` is the number shown on the diagram, `canonical`
+//   the label of the lesson, `alt_target` the other wordings accepted, `x` and
+//   `y` where the number sits (fractions of the width and height, 0 = left/top).
+//   The whole diagram is one question: all the labels at once, in file order.
+
+export function buildSchemaQuestions(exercise) {
+  const labels = exercise.words
+    .filter((word) => word.canonical)
+    .map((word) => ({
+      number: word.source,
+      answer: word.canonical,
+      accepted: [word.canonical, ...(word.alt_target ?? [])],
+      x: word.x,
+      y: word.y,
+    }));
+  if (!labels.length) return [];
+  return [{
+    type: "schema",
+    prompt: exercise.schema_prompt || "Écris la légende de chaque numéro du schéma.",
+    image: exercise.image,
+    image_alt: exercise.image_alt ?? "",
+    labels,
+  }];
+}
+
+// ---------------------------------------------------------------------------
 // Accord du participe passé: the COD tapped in the sentence (avoir_cod_avant)
 // ---------------------------------------------------------------------------
 //

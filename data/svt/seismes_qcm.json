@@ -1,0 +1,677 @@
+{
+  "_notes": [
+    "=== SVT 4e, LES SÉISMES : QCM - GUIDE DE MAINTENANCE ===",
+    "",
+    "Questions tirées de l'activité 3 « Les séismes » (thème 1, chapitre 1), photographiée",
+    "le 14/11/2026 et rangée dans data/_sources/svt/4e/ : IMG_6165 l'énoncé, IMG_6166 et",
+    "IMG_6167 le cahier, IMG_6168 le schéma.",
+    "Le schéma à légender de la même activité est dans seismes_schema.json.",
+    "",
+    "UNIQUEMENT LA CORRECTION : sur IMG_6166, le haut de la page (jusqu'à la question 6)",
+    "est la réponse de l'élève, PAS la correction ; elle commence à « Correction de",
+    "l'activité 3 ». La question 6 (bonus, la colline) n'est pas corrigée : rien dessus.",
+    "L'énoncé (IMG_6165) ne sert que de contexte (Hannah, Roxane, docs 1 et 3, sismogrammes",
+    "A et B) ; son encadré « Vocabulaire » n'est pas interrogé. Transcription et décisions :",
+    "data/_sources/svt/specs_seismes.md.",
+    "",
+    "LES RÉPONSES SONT CELLES DE LA CORRECTION, mot pour mot quand c'est possible. Écart",
+    "voulu, ne pas « corriger » : le sismographe a un « stylo » fixe (on dit aussi stylet).",
+    "",
+    "FORMAT (kind qcm) : chaque entrée de 'words' est une question.",
+    "  theme       : la question de l'activité (un bloc par question, puis bilan et schéma)",
+    "  type        : toujours « cours »",
+    "  source      : la question",
+    "  canonical   : la bonne réponse ; wrong : exactement 4 mauvaises réponses",
+    "  explanation : affichée après la réponse (la phrase de la correction)",
+    "",
+    "AJOUTER DES QUESTIONS : les ajouter dans leur partie, lancer",
+    "python3 tools/build_site.py (il vérifie les 5 réponses), pousser. Une question",
+    "corrigée est une nouvelle question : sa progression repart de zéro."
+  ],
+  "slug": "svt_4e_seismes_qcm",
+  "name": "SVT - Les séismes : QCM",
+  "level": "4e",
+  "kind": "qcm",
+  "sort_order": 61,
+  "color": "#5a8f3c",
+  "button_label": "SVT - Les séismes : QCM\n(la correction de l'activité 3, 5 réponses par question)",
+  "words": [
+    {
+      "theme": "Qu'est-ce qu'un séisme ? (question 1)",
+      "type": "cours",
+      "source": "Qu'est-ce qu'un séisme ?",
+      "canonical": "Un tremblement du sol provoqué par des ondes sismiques",
+      "wrong": [
+        "Une éruption de lave provoquée par un volcan",
+        "Un glissement de terrain provoqué par la pluie",
+        "Une vague géante provoquée par le vent",
+        "Un affaissement du sol provoqué par l'érosion"
+      ],
+      "explanation": "Correction 1) : « Un séisme est un tremblement du sol provoqué par des ondes sismiques. Ces ondes sont produites suite à la rupture de roches en profondeur. »"
+    },
+    {
+      "theme": "Qu'est-ce qu'un séisme ? (question 1)",
+      "type": "cours",
+      "source": "Qu'est-ce qui fait trembler le sol pendant un séisme ?",
+      "canonical": "Des ondes sismiques",
+      "wrong": [
+        "Des ondes sonores",
+        "Des courants marins",
+        "Des coulées de lave",
+        "Des vents violents"
+      ],
+      "explanation": "Correction 1) : « Un séisme est un tremblement du sol provoqué par des ondes sismiques. Ces ondes sont produites suite à la rupture de roches en profondeur. »"
+    },
+    {
+      "theme": "Qu'est-ce qu'un séisme ? (question 1)",
+      "type": "cours",
+      "source": "Qu'est-ce qui produit les ondes sismiques ?",
+      "canonical": "La rupture de roches en profondeur",
+      "wrong": [
+        "La chute d'une météorite en surface",
+        "L'érosion des roches par la pluie",
+        "Le passage de camions sur les routes",
+        "Les marées de l'océan"
+      ],
+      "explanation": "Correction 1) : « Un séisme est un tremblement du sol provoqué par des ondes sismiques. Ces ondes sont produites suite à la rupture de roches en profondeur. »"
+    },
+    {
+      "theme": "Qu'est-ce qu'un séisme ? (question 1)",
+      "type": "cours",
+      "source": "Où se produit la rupture des roches à l'origine d'un séisme ?",
+      "canonical": "En profondeur",
+      "wrong": [
+        "À la surface du sol",
+        "Dans l'atmosphère",
+        "Au fond des rivières",
+        "Au sommet des montagnes"
+      ],
+      "explanation": "Correction 1) : « Un séisme est un tremblement du sol provoqué par des ondes sismiques. Ces ondes sont produites suite à la rupture de roches en profondeur. »"
+    },
+    {
+      "theme": "Qu'est-ce qu'un séisme ? (question 1)",
+      "type": "cours",
+      "source": "Complète : « Les ondes sont produites suite à la … de roches en profondeur. »",
+      "canonical": "rupture",
+      "wrong": [
+        "fonte",
+        "dissolution",
+        "érosion",
+        "sédimentation"
+      ],
+      "explanation": "Correction 1) : « Un séisme est un tremblement du sol provoqué par des ondes sismiques. Ces ondes sont produites suite à la rupture de roches en profondeur. »"
+    },
+    {
+      "theme": "Le sismographe (question 2)",
+      "type": "cours",
+      "source": "Quel appareil permet d'enregistrer un séisme ?",
+      "canonical": "Le sismographe",
+      "wrong": [
+        "Le sismogramme",
+        "Le thermomètre",
+        "Le baromètre",
+        "Le microscope"
+      ],
+      "explanation": "Correction 2) : « Le sismographe permet d'enregistrer un séisme. La rotation du cylindre et son mouvement avec le sol par rapport au stylo qui est fixe permet d'enregistrer les mouvements du sol. » Le sismogramme, lui, est l'enregistrement obtenu (les documents A et B de la question 3), pas l'appareil."
+    },
+    {
+      "theme": "Le sismographe (question 2)",
+      "type": "cours",
+      "source": "Comment s'appellent les enregistrements A et B que l'on compare à la question 3 ?",
+      "canonical": "Des sismogrammes",
+      "wrong": [
+        "Des sismographes",
+        "Des épicentres",
+        "Des foyers",
+        "Des failles"
+      ],
+      "explanation": "Le sismographe est l'appareil ; ce qu'il trace, l'enregistrement du séisme, est un sismogramme. Question 3 : « Comparer les sismogrammes A et B »."
+    },
+    {
+      "theme": "Le sismographe (question 2)",
+      "type": "cours",
+      "source": "Dans le sismographe, quelle partie reste fixe ?",
+      "canonical": "Le stylo",
+      "wrong": [
+        "Le cylindre",
+        "Le sol",
+        "Le support posé sur le sol",
+        "Toutes les parties bougent"
+      ],
+      "explanation": "Correction 2) : « Le sismographe permet d'enregistrer un séisme. La rotation du cylindre et son mouvement avec le sol par rapport au stylo qui est fixe permet d'enregistrer les mouvements du sol. »"
+    },
+    {
+      "theme": "Le sismographe (question 2)",
+      "type": "cours",
+      "source": "Dans le sismographe, quelle partie tourne ?",
+      "canonical": "Le cylindre",
+      "wrong": [
+        "Le stylo",
+        "Le sol",
+        "L'épicentre",
+        "La faille"
+      ],
+      "explanation": "Correction 2) : « Le sismographe permet d'enregistrer un séisme. La rotation du cylindre et son mouvement avec le sol par rapport au stylo qui est fixe permet d'enregistrer les mouvements du sol. »"
+    },
+    {
+      "theme": "Le sismographe (question 2)",
+      "type": "cours",
+      "source": "Dans le sismographe, que fait le cylindre pendant le séisme ?",
+      "canonical": "Il tourne et bouge avec le sol",
+      "wrong": [
+        "Il reste fixe pendant que le stylo bouge",
+        "Il s'arrête dès que le sol tremble",
+        "Il produit les ondes sismiques",
+        "Il mesure la température du sol"
+      ],
+      "explanation": "Correction 2) : « Le sismographe permet d'enregistrer un séisme. La rotation du cylindre et son mouvement avec le sol par rapport au stylo qui est fixe permet d'enregistrer les mouvements du sol. »"
+    },
+    {
+      "theme": "Le sismographe (question 2)",
+      "type": "cours",
+      "source": "Qu'est-ce que le sismographe enregistre ?",
+      "canonical": "Les mouvements du sol",
+      "wrong": [
+        "La température des roches",
+        "La force du vent",
+        "La profondeur de l'océan",
+        "La pression de l'air"
+      ],
+      "explanation": "Correction 2) : « Le sismographe permet d'enregistrer un séisme. La rotation du cylindre et son mouvement avec le sol par rapport au stylo qui est fixe permet d'enregistrer les mouvements du sol. »"
+    },
+    {
+      "theme": "Le sismographe (question 2)",
+      "type": "cours",
+      "source": "Comment le sismographe arrive-t-il à enregistrer les mouvements du sol ?",
+      "canonical": "Le cylindre bouge avec le sol par rapport au stylo, qui reste fixe",
+      "wrong": [
+        "Le stylo bouge avec le sol par rapport au cylindre, qui reste fixe",
+        "Le cylindre et le stylo restent tous les deux fixes",
+        "Le stylo mesure la chaleur dégagée par les roches",
+        "Le cylindre capte le bruit du séisme"
+      ],
+      "explanation": "Correction 2) : « Le sismographe permet d'enregistrer un séisme. La rotation du cylindre et son mouvement avec le sol par rapport au stylo qui est fixe permet d'enregistrer les mouvements du sol. »"
+    },
+    {
+      "theme": "Comparer les sismogrammes A et B (question 3)",
+      "type": "cours",
+      "source": "Quel est un point COMMUN aux sismogrammes A et B ?",
+      "canonical": "Le séisme est en 2 parties",
+      "wrong": [
+        "Le même temps d'arrivée",
+        "La même amplitude",
+        "Le séisme est en une seule partie",
+        "Des durées très différentes"
+      ],
+      "explanation": "Correction 3), le tableau. Points communs : séisme en 2 parties, même durée. Différences : temps d'arrivée des 2 séismes différents, amplitudes différentes."
+    },
+    {
+      "theme": "Comparer les sismogrammes A et B (question 3)",
+      "type": "cours",
+      "source": "Quel autre point commun ont les sismogrammes A et B ?",
+      "canonical": "La même durée",
+      "wrong": [
+        "Le même temps d'arrivée",
+        "La même amplitude",
+        "La même distance à l'épicentre",
+        "Les mêmes dégâts"
+      ],
+      "explanation": "Correction 3), le tableau. Points communs : séisme en 2 parties, même durée. Différences : temps d'arrivée des 2 séismes différents, amplitudes différentes."
+    },
+    {
+      "theme": "Comparer les sismogrammes A et B (question 3)",
+      "type": "cours",
+      "source": "Quelle est une DIFFÉRENCE entre les sismogrammes A et B ?",
+      "canonical": "Le temps d'arrivée du séisme",
+      "wrong": [
+        "La durée du séisme",
+        "Le nombre de parties du séisme",
+        "Le séisme enregistré : ce ne sont pas les mêmes",
+        "L'appareil : un seul des deux est un sismographe"
+      ],
+      "explanation": "Correction 3), le tableau. Points communs : séisme en 2 parties, même durée. Différences : temps d'arrivée des 2 séismes différents, amplitudes différentes."
+    },
+    {
+      "theme": "Comparer les sismogrammes A et B (question 3)",
+      "type": "cours",
+      "source": "Quelle autre différence y a-t-il entre les sismogrammes A et B ?",
+      "canonical": "L'amplitude",
+      "wrong": [
+        "La durée",
+        "Le nombre de parties",
+        "La couleur du tracé",
+        "Le jour du séisme"
+      ],
+      "explanation": "Correction 3), le tableau. Points communs : séisme en 2 parties, même durée. Différences : temps d'arrivée des 2 séismes différents, amplitudes différentes."
+    },
+    {
+      "theme": "Comparer les sismogrammes A et B (question 3)",
+      "type": "cours",
+      "source": "En combien de parties est le séisme, sur chacun des deux sismogrammes ?",
+      "canonical": "2",
+      "wrong": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "explanation": "Correction 3), le tableau. Points communs : séisme en 2 parties, même durée. Différences : temps d'arrivée des 2 séismes différents, amplitudes différentes."
+    },
+    {
+      "theme": "Comparer les sismogrammes A et B (question 3)",
+      "type": "cours",
+      "source": "Sur les sismogrammes A et B, qu'est-ce qui est pareil ?",
+      "canonical": "La durée et le séisme en 2 parties",
+      "wrong": [
+        "Le temps d'arrivée et l'amplitude",
+        "La durée et l'amplitude",
+        "Le temps d'arrivée et la durée",
+        "L'amplitude et le séisme en 2 parties"
+      ],
+      "explanation": "Correction 3), le tableau. Points communs : séisme en 2 parties, même durée. Différences : temps d'arrivée des 2 séismes différents, amplitudes différentes."
+    },
+    {
+      "theme": "Comparer les sismogrammes A et B (question 3)",
+      "type": "cours",
+      "source": "Sur les sismogrammes A et B, qu'est-ce qui est différent ?",
+      "canonical": "Le temps d'arrivée et l'amplitude",
+      "wrong": [
+        "La durée et le séisme en 2 parties",
+        "La durée et l'amplitude",
+        "Le temps d'arrivée et la durée",
+        "Le nombre de parties et la durée"
+      ],
+      "explanation": "Correction 3), le tableau. Points communs : séisme en 2 parties, même durée. Différences : temps d'arrivée des 2 séismes différents, amplitudes différentes."
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "D'après le doc 1, qui habite le plus près de l'épicentre ?",
+      "canonical": "Roxane",
+      "wrong": [
+        "Hannah",
+        "Elles sont à la même distance",
+        "Personne : l'épicentre est en mer",
+        "On ne peut pas le savoir avec le doc 1"
+      ],
+      "explanation": "Correction 4) : « Doc 1 : on voit que Roxane habite plus près de l'épicentre que Hannah. Doc 3 : on voit que l'amplitude du séisme est plus forte chez Roxane. On en déduit que les ondes sont moins fortes lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "D'après le doc 3, chez qui l'amplitude du séisme est-elle la plus forte ?",
+      "canonical": "Chez Roxane",
+      "wrong": [
+        "Chez Hannah",
+        "Elle est la même chez Hannah et chez Roxane",
+        "Elle est nulle chez Roxane",
+        "On ne peut pas comparer les amplitudes"
+      ],
+      "explanation": "Correction 4) : « Doc 1 : on voit que Roxane habite plus près de l'épicentre que Hannah. Doc 3 : on voit que l'amplitude du séisme est plus forte chez Roxane. On en déduit que les ondes sont moins fortes lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "Que déduit-on des docs 1 et 3 ?",
+      "canonical": "Les ondes sont moins fortes lorsqu'elles s'éloignent de l'épicentre",
+      "wrong": [
+        "Les ondes sont plus fortes lorsqu'elles s'éloignent de l'épicentre",
+        "Les ondes gardent la même force partout",
+        "Les ondes ne s'éloignent jamais de l'épicentre",
+        "Les ondes ne partent que dans une seule direction"
+      ],
+      "explanation": "Correction 4) : « Doc 1 : on voit que Roxane habite plus près de l'épicentre que Hannah. Doc 3 : on voit que l'amplitude du séisme est plus forte chez Roxane. On en déduit que les ondes sont moins fortes lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "Pourquoi le village de Roxane est-il le plus touché ?",
+      "canonical": "Il est plus près de l'épicentre, là où les ondes sont plus fortes",
+      "wrong": [
+        "Il est plus loin de l'épicentre, là où les ondes sont plus fortes",
+        "Le séisme y est arrivé plus tard",
+        "Il a subi un autre séisme que celui d'Hannah",
+        "Les ondes y sont arrivées moins fortes"
+      ],
+      "explanation": "Correction 4) : « Doc 1 : on voit que Roxane habite plus près de l'épicentre que Hannah. Doc 3 : on voit que l'amplitude du séisme est plus forte chez Roxane. On en déduit que les ondes sont moins fortes lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "Avec quoi a-t-on testé l'hypothèse de la question 4 ?",
+      "canonical": "Une modélisation",
+      "wrong": [
+        "Un sismographe",
+        "Une observation au microscope",
+        "Une recherche sur internet",
+        "Un vrai séisme"
+      ],
+      "explanation": "Correction 5) : « La modélisation permet de confirmer l'hypothèse précédente : les ondes sismiques s'atténuent lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "Que permet la modélisation de la question 5 ?",
+      "canonical": "De confirmer l'hypothèse : les ondes s'atténuent en s'éloignant de l'épicentre",
+      "wrong": [
+        "De rejeter l'hypothèse : les ondes gardent la même force",
+        "De montrer que les ondes se renforcent en s'éloignant de l'épicentre",
+        "De mesurer la profondeur du foyer",
+        "De prévoir la date du prochain séisme"
+      ],
+      "explanation": "Correction 5) : « La modélisation permet de confirmer l'hypothèse précédente : les ondes sismiques s'atténuent lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "Que veut dire « les ondes sismiques s'atténuent » ?",
+      "canonical": "Elles deviennent moins fortes",
+      "wrong": [
+        "Elles deviennent plus fortes",
+        "Elles changent de direction",
+        "Elles vont plus vite",
+        "Elles s'arrêtent d'un coup"
+      ],
+      "explanation": "Correction 5) : « La modélisation permet de confirmer l'hypothèse précédente : les ondes sismiques s'atténuent lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "Complète : « Les ondes sismiques s'atténuent lorsqu'elles … de l'épicentre. »",
+      "canonical": "s'éloignent",
+      "wrong": [
+        "se rapprochent",
+        "remontent vers",
+        "repartent vers",
+        "tournent autour"
+      ],
+      "explanation": "Correction 5) : « La modélisation permet de confirmer l'hypothèse précédente : les ondes sismiques s'atténuent lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "La distance à l'épicentre (questions 4 et 5)",
+      "type": "cours",
+      "source": "Plus on est loin de l'épicentre, plus les secousses du séisme sont …",
+      "canonical": "faibles",
+      "wrong": [
+        "fortes",
+        "destructrices",
+        "longues",
+        "rapides"
+      ],
+      "explanation": "Correction 4) : « Doc 1 : on voit que Roxane habite plus près de l'épicentre que Hannah. Doc 3 : on voit que l'amplitude du séisme est plus forte chez Roxane. On en déduit que les ondes sont moins fortes lorsqu'elles s'éloignent de l'épicentre. » Correction 5) : « La modélisation permet de confirmer l'hypothèse précédente : les ondes sismiques s'atténuent lorsqu'elles s'éloignent de l'épicentre. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "D'après le bilan, qu'est-ce qu'un séisme ?",
+      "canonical": "Un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques",
+      "wrong": [
+        "Un mouvement de terrain en profondeur provoqué par la chaleur de la Terre",
+        "Une fracture des roches en surface provoquée par la pluie",
+        "Une coulée de lave en surface provoquée par un volcan",
+        "Un mouvement de l'océan provoqué par le vent"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Où se forment les ondes sismiques ?",
+      "canonical": "En profondeur, au niveau du foyer sismique",
+      "wrong": [
+        "En surface, au niveau de l'épicentre",
+        "Dans l'atmosphère, au-dessus de l'épicentre",
+        "En surface, au sommet de la faille",
+        "Dans le sismographe"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "À quoi est liée la formation des ondes sismiques ?",
+      "canonical": "À la fracture brutale de roches",
+      "wrong": [
+        "À la fonte lente des roches",
+        "Au réchauffement de l'océan",
+        "À l'érosion des roches par le vent",
+        "Au poids des bâtiments"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Comment est la fracture des roches à l'origine d'un séisme ?",
+      "canonical": "Brutale",
+      "wrong": [
+        "Lente",
+        "Progressive",
+        "Douce",
+        "Régulière"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Sous l'action de quoi les roches se fracturent-elles ?",
+      "canonical": "De contraintes",
+      "wrong": [
+        "De la pluie",
+        "Du vent",
+        "Des rayons du soleil",
+        "Des marées"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Quels sont les deux types de contraintes cités dans le bilan ?",
+      "canonical": "Extensives ou compressives",
+      "wrong": [
+        "Chaudes ou froides",
+        "Rapides ou lentes",
+        "Liquides ou solides",
+        "Sonores ou lumineuses"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Qu'est-ce que l'épicentre ?",
+      "canonical": "Le point en surface le plus proche du foyer",
+      "wrong": [
+        "Le point en profondeur où les roches se cassent",
+        "Le point en surface le plus éloigné du foyer",
+        "L'appareil qui enregistre le séisme",
+        "La cassure entre deux blocs de roche"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Qu'est-ce que le foyer sismique ?",
+      "canonical": "L'endroit en profondeur où se forment les ondes sismiques",
+      "wrong": [
+        "Le point en surface juste au-dessus du séisme",
+        "L'appareil qui enregistre les ondes",
+        "La ville la plus touchée par le séisme",
+        "L'enregistrement du séisme"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Complète : « La formation des ondes a lieu en profondeur au niveau du … »",
+      "canonical": "foyer sismique",
+      "wrong": [
+        "épicentre",
+        "sismographe",
+        "sismogramme",
+        "bloc de roche B"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Le foyer et l'épicentre : lequel est en surface ?",
+      "canonical": "L'épicentre",
+      "wrong": [
+        "Le foyer",
+        "Les deux",
+        "Aucun des deux",
+        "Cela dépend du séisme"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le bilan",
+      "type": "cours",
+      "source": "Comment les ondes sismiques arrivent-elles jusqu'à la surface ?",
+      "canonical": "Elles se propagent depuis le foyer",
+      "wrong": [
+        "Elles se forment directement en surface",
+        "Elles descendent depuis l'épicentre",
+        "Elles arrivent par l'atmosphère",
+        "Elles sont transportées par l'eau des rivières"
+      ],
+      "explanation": "Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Quel est le titre du schéma ?",
+      "canonical": "Schéma de l'origine d'un séisme",
+      "wrong": [
+        "Schéma d'un sismographe",
+        "Schéma d'une éruption volcanique",
+        "Schéma de la propagation d'un tsunami",
+        "Schéma des dégâts d'un séisme"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer."
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, comment s'appelle la cassure entre les deux blocs de roche ?",
+      "canonical": "La faille",
+      "wrong": [
+        "Le foyer",
+        "L'épicentre",
+        "L'onde sismique",
+        "Le sismogramme"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer."
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, entre quoi se trouve la faille ?",
+      "canonical": "Entre le bloc de roche A et le bloc de roche B",
+      "wrong": [
+        "Entre le foyer et l'épicentre",
+        "Entre deux ondes sismiques",
+        "Entre la surface et le sismographe",
+        "Entre deux épicentres"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer."
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, que représentent les grosses flèches qui tirent les blocs vers l'extérieur ?",
+      "canonical": "Des contraintes extensives",
+      "wrong": [
+        "Des contraintes compressives",
+        "Des ondes sismiques",
+        "Le sens de déplacement des roches",
+        "Des failles"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer. Les flèches tirent vers l'extérieur : ce sont des contraintes extensives (le bilan cite aussi les contraintes compressives, qui poussent l'une vers l'autre)."
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, que montrent les petites flèches le long de la faille ?",
+      "canonical": "Le sens de déplacement des roches",
+      "wrong": [
+        "Les ondes sismiques",
+        "Les contraintes extensives",
+        "L'épicentre",
+        "Le foyer"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer."
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, que représentent les flèches ondulées autour du foyer ?",
+      "canonical": "Les ondes sismiques",
+      "wrong": [
+        "Les contraintes extensives",
+        "Le sens de déplacement des roches",
+        "La faille",
+        "Les blocs de roche"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer."
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, d'où partent les ondes sismiques ?",
+      "canonical": "Du foyer",
+      "wrong": [
+        "De l'épicentre",
+        "Du bloc de roche A",
+        "De la surface",
+        "Du sismographe"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer."
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, où se trouve l'épicentre ?",
+      "canonical": "En surface, juste au-dessus du foyer",
+      "wrong": [
+        "En profondeur, au bout de la faille",
+        "Au milieu du bloc de roche A",
+        "Au bout des flèches des contraintes",
+        "En profondeur, sous le foyer"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer. Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, où se trouve le foyer ?",
+      "canonical": "En profondeur, sur la faille",
+      "wrong": [
+        "En surface, au-dessus de la faille",
+        "Au sommet du bloc de roche A",
+        "Au bout des grosses flèches",
+        "Dans le titre du schéma"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer. Bilan : « Un séisme désigne un mouvement de terrain en surface provoqué par la propagation d'ondes sismiques. La formation de ces ondes a lieu en profondeur au niveau du foyer sismique. Elle est liée à la fracture brutale de roches sous l'action de contraintes (extensives ou compressives). L'épicentre est le point en surface le plus proche du foyer. »"
+    },
+    {
+      "theme": "Le schéma de l'origine d'un séisme",
+      "type": "cours",
+      "source": "Sur le schéma, combien y a-t-il de blocs de roche ?",
+      "canonical": "2",
+      "wrong": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "explanation": "Le schéma de l'origine d'un séisme : titre, bloc de roche A, faille, bloc de roche B, épicentre, contraintes extensives, sens de déplacement des roches, ondes sismiques, foyer."
+    }
+  ]
+}

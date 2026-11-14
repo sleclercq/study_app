@@ -7,7 +7,7 @@
  *                    |              +-> direction -> quiz   -> results
  *                    +-> mode -+-> quiz (progressive)       -> results
  *                    |         +-> selection (free, as above)
- *                    +-> quiz / accord                      -> results
+ *                    +-> quiz / accord / schema             -> results
  *
  * Which path an exercise takes is decided by its `kind` (KINDS below), read
  * from its JSON file in data/. Nothing about a given exercise is hardcoded here.
@@ -51,6 +51,8 @@ const KINDS = {
     select: true, themesOnly: true, direction: false, screen: "flashcard", selectTitle: "Choisir les parties du cours",
     build: (ex, keys) => engine.buildFlashcardQuestions(ex, keys, store.loadPlayer(state.player).progress[ex.slug] ?? {}),
   },
+  // A diagram with its labels erased: the child writes each one back.
+  schema: { select: false, direction: false, screen: "schema", build: (ex) => engine.buildSchemaQuestions(ex) },
 };
 
 const QCM_HEADINGS = {
@@ -505,6 +507,7 @@ function openQuiz(screen) {
   else if (screen === "accord") showAccordQuiz();
   else if (screen === "qcm") showQcmQuiz();
   else if (screen === "flashcard") showFlashcardQuiz();
+  else if (screen === "schema") showSchemaQuiz();
   else showQuiz();
 }
 
@@ -1077,6 +1080,161 @@ function showTripleQuiz() {
     next),
   { back: confirmLeave, onLeave: () => document.removeEventListener("keydown", onKey) });
   load();
+}
+
+// ---------------------------------------------------------------------------
+// Quiz: label a diagram (kind "schema")
+// ---------------------------------------------------------------------------
+//
+//   The diagram without its labels, a number where each label goes, and one
+//   field per number underneath. Same answer flow as the English verbs, field
+//   by field: 3 attempts, the right fields lock in green, the wrong ones turn
+//   red with a hint, and after the third attempt the missing labels are shown.
+//   One point per label (1 / 0.5 / 0.25 by attempt), French rules (accents and
+//   leading article optional).
+
+function showSchemaQuiz() {
+  const q = state.questions[0];
+  const labels = q.labels;
+  let attempts = 0;
+  let answered = false;
+  const fieldScores = labels.map(() => null);
+
+  const pending = (field) => !field.disabled && (!field.value.trim() || field.classList.contains("wrong"));
+
+  const pins = labels.map((label, i) => h("button", {
+    class: "schema-pin", type: "button",
+    style: { left: `${label.x * 100}%`, top: `${label.y * 100}%` },
+    "aria-label": `Légende ${label.number}`,
+    onclick: () => {
+      inputs[i].scrollIntoView({ block: "center", behavior: "smooth" });
+      if (!inputs[i].disabled) inputs[i].focus({ preventScroll: true });
+    },
+  }, label.number));
+
+  const inputs = labels.map((label, i) => h("input", {
+    ...ANSWER_FIELD, class: "answer", lang: "fr", "aria-label": `Légende ${label.number}`,
+    enterkeyhint: i < labels.length - 1 ? "next" : "go",
+    // Enter goes to the next field still empty or red, like the English verbs:
+    // only the button validates, so a half-done diagram never burns an attempt.
+    onkeydown: (event) => {
+      if (event.key !== "Enter" || answered) return;
+      const target = labels.map((_, k) => inputs[(i + 1 + k) % labels.length]).find(pending);
+      if (target && target !== inputs[i]) {
+        event.preventDefault();
+        target.focus();
+        if (finePointer) target.select();
+      }
+    },
+    oninput: () => {
+      inputs[i].classList.remove("wrong");
+      pins[i].classList.remove("wrong");
+    },
+    onfocus: () => pins[i].classList.add("active"),
+    onblur: () => pins[i].classList.remove("active"),
+  }));
+  const hints = labels.map(() => h("span", { class: "field-hint" }));
+  const submit = h("button", { class: "btn wide", type: "submit" }, "Valider");
+  const feedback = h("p", { class: "feedback", role: "status" });
+  const next = h("button", { class: "btn primary continue", type: "button", hidden: true, onclick: goNext }, "Voir mon score →");
+
+  const form = h("form", {
+    class: "schema-form",
+    onsubmit: (event) => {
+      event.preventDefault();
+      if (answered) goNext();
+      else check();
+    },
+  },
+  labels.map((label, i) => h("div", { class: "schema-row" },
+    h("span", { class: "schema-number", "aria-hidden": "true" }, label.number),
+    inputs[i],
+    hints[i])),
+  submit);
+
+  function mark(i, kind) {
+    inputs[i].className = `answer ${kind}`;
+    pins[i].className = `schema-pin ${kind}`;
+  }
+
+  function check() {
+    if (answered) return;
+    attempts++;
+    const points = { 1: 1, 2: 0.5, 3: 0.25 }[attempts] ?? 0;
+    const ok = labels.map((label, i) => fieldScores[i] !== null || answers.matches(inputs[i].value, label.accepted, "fr"));
+    ok.forEach((good, i) => {
+      if (good && fieldScores[i] === null) {
+        fieldScores[i] = points;
+        inputs[i].disabled = true;
+        mark(i, "right");
+        hints[i].textContent = "";
+      }
+    });
+    const score = () => fieldScores.reduce((sum, s) => sum + (s ?? 0), 0);
+
+    if (ok.every(Boolean)) {
+      const message = attempts === 1 ? "Excellent, tout est juste !" : attempts === 2 ? "Bien rattrapé !" : "Bien joué !";
+      feedback.textContent = `✓  ${message}`;
+      feedback.className = "feedback right";
+      finish(score());
+    } else if (attempts >= 3) {
+      ok.forEach((good, i) => {
+        if (!good) {
+          inputs[i].value = labels[i].answer;
+          inputs[i].disabled = true;
+          mark(i, "revealed");
+          hints[i].textContent = "";
+        }
+      });
+      const missed = ok.filter((good) => !good).length;
+      feedback.textContent = `✗  ${missed} légende${missed > 1 ? "s" : ""} à revoir : la réponse est écrite en bleu.`;
+      feedback.className = "feedback wrong";
+      finish(score());
+    } else {
+      const wrong = labels.map((_, i) => i).filter((i) => !ok[i]);
+      const remaining = 3 - attempts;
+      feedback.textContent = `✗  ${wrong.length} légende${wrong.length > 1 ? "s" : ""} à corriger… encore ${remaining} ${remaining === 1 ? "essai" : "essais"}.`;
+      feedback.className = "feedback wrong";
+      for (const i of wrong) {
+        mark(i, "wrong");
+        hints[i].textContent = `Indice : ${answers.hintPrefix(labels[i].answer, attempts, "fr")}…`;
+      }
+      inputs[wrong[0]].focus();
+      if (finePointer) inputs[wrong[0]].select();
+    }
+  }
+
+  let finalScore = 0;
+  function finish(score) {
+    answered = true;
+    finalScore = score;
+    submit.disabled = true;
+    next.hidden = false;
+    progressFill.style.width = "100%";
+    next.focus();
+  }
+
+  function goNext() {
+    if (!answered) return;
+    saveSession(finalScore, labels.length);
+    showResults();
+  }
+
+  const [progress, progressFill] = progressLine();
+  const counter = h("span", { class: "quiz-counter" }, `${labels.length} légendes`);
+
+  show(h("div", { class: "screen quiz" },
+    quizBar(quizContext(), counter),
+    progress,
+    h("p", { class: "quiz-title" }, q.prompt),
+    h("figure", { class: "schema" },
+      h("img", { src: q.image, alt: q.image_alt || "Schéma à légender", decoding: "async" }),
+      pins),
+    form,
+    feedback,
+    next,
+    rulesBox(["fr"])),
+  { back: confirmLeave });
 }
 
 // ---------------------------------------------------------------------------
