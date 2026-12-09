@@ -48,6 +48,7 @@ python3 tools/check_qcm.py
 | 4e | Allemand - Rattrapage 6e et 5e | les 980 mots du manuel, en mode progressif (boîtes de Leitner) |
 | 4e | Anglais - Verbes irréguliers de 4e | les verbes surlignés de la fiche |
 | 4e | Histoire - Le cours | flashcards du cahier : la question, la réponse, « tu avais la bonne réponse ? » ; les cartes ratées reviennent à la série suivante |
+| 4e | Histoire - Le cours : QCM | 78 questions à 5 réponses sur le chapitre 1, par partie : monarchies, puissances rivales, empires coloniaux, échanges mondiaux, traite et commerce triangulaire |
 | 4e | Latin - Vocabulaire chthonien | l'encadré de la séquence 3 (Catabase), 20 mots dans les deux sens ; le nominatif suffit, l'énoncé complet est montré à la correction |
 | 4e | SVT - Les séismes : le schéma | le schéma de l'activité 3 sans ses légendes, des numéros à la place : l'enfant écrit les 9 légendes, 3 essais avec indices |
 | 4e | SVT - Les séismes : QCM | 49 questions à 5 réponses sur la correction de l'activité 3 et le bilan : sismographe, sismogrammes, épicentre, foyer, schéma |

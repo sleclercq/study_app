@@ -30,7 +30,8 @@ histoire/4e/IMG_5992                   cahier d'histoire, chapitre 1 (L'Europe e
 histoire/4e/IMG_5994                   cahier d'histoire, chapitre 1, les exercices 1 à 5
 histoire/4e/IMG_6339, IMG_6340,        ajout du 09/12/2026 : II. B (contrôle des échanges), III (esclavage et
     « IMG_6340 2 »                     traite), paragraphe sur le commerce triangulaire, abolition de 1848
-                                       = histoire/cours_4e.json
+                                       = histoire/cours_4e.json et cours_4e_qcm.json
+histoire/specs_chapitre1.md            II. B et III transcrits, les doutes du cahier et les décisions prises
 geographie/1re/IMG_6079..6093          cahier de géographie, chapitre 2 (la métropolisation), sans IMG_6091
                                        = geographie/metropolisation.json et metropolisation_qcm.json
 geographie/specs_metropolisation.md    la leçon transcrite, les doutes du cahier et les décisions prises

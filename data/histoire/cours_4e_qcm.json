@@ -1,0 +1,1068 @@
+{
+  "_notes": [
+    "=== HISTOIRE 4e, CHAPITRE 1 : QCM - GUIDE DE MAINTENANCE ===",
+    "",
+    "Le chapitre 1 du cahier d'histoire (L'Europe et le monde au XVIIIe siècle) en",
+    "questions à 5 réponses ; les flashcards du même chapitre sont dans cours_4e.json,",
+    "avec les mêmes parties.",
+    "",
+    "SOURCES :",
+    "  - Introduction, I et II. A : les photos IMG_5992 / IMG_5994 ne sont plus sur le",
+    "    Mac ; les questions reprennent les réponses des flashcards (cours_4e.json),",
+    "    transcrites de ces photos le 12/10/2026.",
+    "  - II. B et III : IMG_6339, IMG_6340 et « IMG_6340 2 » (data/_sources/histoire/4e/),",
+    "    transcrites dans data/_sources/histoire/specs_chapitre1.md. Les explications",
+    "    citent le cahier.",
+    "",
+    "LES RÉPONSES SONT CELLES DU CAHIER, pour ne jamais contredire le professeur.",
+    "",
+    "ÉCARTS VOULUS (ne pas « corriger ») :",
+    "  - Les 6 puissances majeures suivent la leçon (Provinces-Unies à l'ouest) ;",
+    "    l'Espagne n'est jamais proposée parmi les puissances de l'ouest (l'exercice 5",
+    "    la met à la place des Provinces-Unies).",
+    "  - Colonies : celles que cite la leçon, même quand plusieurs puissances",
+    "    étaient présentes (Antilles, Amérique du Nord) : ces questions disent",
+    "    « d'après la leçon », et les Antilles et l'Amérique du Nord ne sont pas",
+    "    interrogées seules.",
+    "  - Produits coloniaux : « coton, tabac, café, cacao » ; le cahier ajoute",
+    "    « vaisselle », sans doute recopié de la ligne du dessus : jamais proposé,",
+    "    le sucre non plus.",
+    "  - Abolition : 1848, Victor Schœlcher, comme le cahier. 1794 (première",
+    "    abolition) et 1802 (rétablissement) ne sont jamais proposés en piège.",
+    "  - « déf : » sans définition sous les compagnies de commerce : rien dessus.",
+    "",
+    "FORMAT (kind qcm) : chaque entrée de 'words' est une question.",
+    "  theme       : la partie du cours, comme dans cours_4e.json",
+    "  type        : toujours « cours »",
+    "  source      : la question",
+    "  canonical   : la bonne réponse ; wrong : exactement 4 mauvaises réponses",
+    "  explanation : affichée après la réponse",
+    "",
+    "AJOUTER UN CHAPITRE : ajouter ses questions à la suite, avec des parties",
+    "« Chapitre N · … ». Ne jamais changer le slug. Une question corrigée est une",
+    "nouvelle question : sa progression repart de zéro."
+  ],
+  "slug": "histoire_4e_qcm",
+  "name": "Histoire - Le cours : QCM",
+  "level": "4e",
+  "kind": "qcm",
+  "sort_order": 41,
+  "color": "#a0522d",
+  "button_label": "Histoire - Le cours : QCM\n(5 réponses par question)",
+  "words": [
+    {
+      "theme": "Chapitre 1 · Introduction : des monarchies",
+      "type": "cours",
+      "source": "Au XVIIIe siècle, comment l'Europe est-elle divisée ?",
+      "canonical": "En un grand nombre d'États dirigés par des souverains",
+      "wrong": [
+        "En deux grands empires rivaux",
+        "En une seule fédération d'États",
+        "En républiques dirigées par des assemblées élues",
+        "En colonies dirigées par des marchands"
+      ],
+      "explanation": "Au XVIIIe siècle, l'Europe est divisée en un grand nombre d'États dirigés par des souverains."
+    },
+    {
+      "theme": "Chapitre 1 · Introduction : des monarchies",
+      "type": "cours",
+      "source": "Au XVIIIe siècle, quel est le régime politique de la plupart des États européens ?",
+      "canonical": "Des monarchies, le plus souvent absolues",
+      "wrong": [
+        "Des républiques démocratiques",
+        "Des dictatures militaires",
+        "Des cités dirigées par des marchands",
+        "Des empires gouvernés par l'Église"
+      ],
+      "explanation": "La plupart des États européens sont des monarchies, le plus souvent absolues."
+    },
+    {
+      "theme": "Chapitre 1 · Introduction : des monarchies",
+      "type": "cours",
+      "source": "Quel est le régime politique dominant en Europe au XVIIIe siècle ?",
+      "canonical": "La monarchie absolue",
+      "wrong": [
+        "La monarchie parlementaire",
+        "La démocratie",
+        "La dictature militaire",
+        "La théocratie"
+      ],
+      "explanation": "Le régime dominant est la monarchie absolue ; la monarchie parlementaire existe aussi, mais elle est plus rare."
+    },
+    {
+      "theme": "Chapitre 1 · Introduction : des monarchies",
+      "type": "cours",
+      "source": "Quel autre régime politique, plus rare, est présent en Europe au XVIIIe siècle ?",
+      "canonical": "La monarchie parlementaire",
+      "wrong": [
+        "La démocratie directe",
+        "La dictature militaire",
+        "La théocratie",
+        "Le régime féodal sans roi"
+      ],
+      "explanation": "À côté de la monarchie absolue, on trouve aussi la monarchie parlementaire."
+    },
+    {
+      "theme": "Chapitre 1 · Introduction : des monarchies",
+      "type": "cours",
+      "source": "Qui dirige une monarchie ?",
+      "canonical": "Un monarque (un souverain)",
+      "wrong": [
+        "Un président élu",
+        "Un parlement",
+        "Une compagnie de commerce",
+        "Un gouverneur de colonie"
+      ],
+      "explanation": "Une monarchie est dirigée par un monarque, un souverain."
+    },
+    {
+      "theme": "Chapitre 1 · Introduction : des monarchies",
+      "type": "cours",
+      "source": "Que peut-on dire de l'Europe du XVIIIe siècle d'un point de vue politique ?",
+      "canonical": "Elle est dominée par la puissance de la monarchie",
+      "wrong": [
+        "Elle est dominée par des républiques",
+        "Elle n'a plus de souverains",
+        "Elle est dominée par l'Empire ottoman",
+        "Elle est gouvernée par les compagnies de commerce"
+      ],
+      "explanation": "L'Europe est dominée par la puissance de la monarchie."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Combien d'États s'affirment comme des puissances majeures en Europe et dans le monde au XVIIIe siècle ?",
+      "canonical": "6",
+      "wrong": [
+        "2",
+        "3",
+        "10",
+        "12"
+      ],
+      "explanation": "La leçon : 6 puissances majeures. À l'ouest : l'Angleterre, la France, les Provinces-Unies. À l'est : l'Empire russe, la Prusse, l'Autriche."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Quelles sont les 3 grandes puissances de l'ouest de l'Europe au XVIIIe siècle ?",
+      "canonical": "L'Angleterre, la France et les Provinces-Unies",
+      "wrong": [
+        "L'Empire russe, la Prusse et l'Autriche",
+        "L'Angleterre, la France et la Prusse",
+        "L'Angleterre, la France et l'Autriche",
+        "La France, la Russie et le Portugal"
+      ],
+      "explanation": "La leçon : 6 puissances majeures. À l'ouest : l'Angleterre, la France, les Provinces-Unies. À l'est : l'Empire russe, la Prusse, l'Autriche."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Quelles sont les 3 grandes puissances de l'est de l'Europe au XVIIIe siècle ?",
+      "canonical": "L'Empire russe, la Prusse et l'Autriche",
+      "wrong": [
+        "L'Angleterre, la France et les Provinces-Unies",
+        "L'Empire ottoman, la Russie et la Prusse",
+        "L'Autriche, la Prusse et la France",
+        "La Russie, l'Autriche et le Portugal"
+      ],
+      "explanation": "La leçon : 6 puissances majeures. À l'ouest : l'Angleterre, la France, les Provinces-Unies. À l'est : l'Empire russe, la Prusse, l'Autriche."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Laquelle de ces puissances majeures se trouve à l'ouest de l'Europe ?",
+      "canonical": "Les Provinces-Unies",
+      "wrong": [
+        "L'Empire russe",
+        "La Prusse",
+        "L'Autriche",
+        "L'Empire ottoman"
+      ],
+      "explanation": "La leçon : 6 puissances majeures. À l'ouest : l'Angleterre, la France, les Provinces-Unies. À l'est : l'Empire russe, la Prusse, l'Autriche."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Laquelle de ces puissances majeures se trouve à l'est de l'Europe ?",
+      "canonical": "La Prusse",
+      "wrong": [
+        "L'Angleterre",
+        "La France",
+        "Les Provinces-Unies",
+        "Le Portugal"
+      ],
+      "explanation": "La leçon : 6 puissances majeures. À l'ouest : l'Angleterre, la France, les Provinces-Unies. À l'est : l'Empire russe, la Prusse, l'Autriche."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Lequel de ces États ne fait PAS partie des 6 puissances majeures ?",
+      "canonical": "L'Empire ottoman",
+      "wrong": [
+        "La Prusse",
+        "L'Autriche",
+        "Les Provinces-Unies",
+        "L'Empire russe"
+      ],
+      "explanation": "La leçon : 6 puissances majeures. À l'ouest : l'Angleterre, la France, les Provinces-Unies. À l'est : l'Empire russe, la Prusse, l'Autriche. L'Empire ottoman, le Portugal et l'Espagne sont cités après, à part."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Pour quelle raison politique les puissances européennes sont-elles rivales ?",
+      "canonical": "L'extension de leurs territoires",
+      "wrong": [
+        "Les rivalités commerciales",
+        "Le choix de leur religion",
+        "L'élection de leurs souverains",
+        "L'abolition de l'esclavage"
+      ],
+      "explanation": "Raison politique : l'extension de leurs territoires. Raison économique : les rivalités commerciales."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Pour quelle raison économique les puissances européennes sont-elles rivales ?",
+      "canonical": "Les rivalités commerciales",
+      "wrong": [
+        "L'extension de leurs territoires",
+        "Le choix de la monarchie absolue",
+        "Les conflits religieux",
+        "La succession de leurs rois"
+      ],
+      "explanation": "Raison politique : l'extension de leurs territoires. Raison économique : les rivalités commerciales."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Que provoquent les rivalités entre les puissances européennes ?",
+      "canonical": "De nombreuses guerres entre puissances européennes",
+      "wrong": [
+        "L'union de tous les États européens",
+        "L'abolition de l'esclavage",
+        "La fin des monarchies",
+        "L'abandon de leurs colonies"
+      ],
+      "explanation": "Les rivalités provoquent de nombreuses guerres : guerre de Succession d'Espagne, guerre de Succession d'Autriche, guerre de Sept Ans."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Laquelle de ces guerres entre puissances européennes est citée dans la leçon ?",
+      "canonical": "La guerre de Sept Ans",
+      "wrong": [
+        "La guerre de Cent Ans",
+        "La guerre de Trente Ans",
+        "La guerre de Sécession",
+        "La Première Guerre mondiale"
+      ],
+      "explanation": "Les 3 guerres de la leçon : la guerre de Succession d'Espagne, la guerre de Succession d'Autriche et la guerre de Sept Ans."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Laquelle de ces guerres de succession est citée dans la leçon ?",
+      "canonical": "La guerre de Succession d'Espagne",
+      "wrong": [
+        "La guerre de Succession de France",
+        "La guerre de Succession de Prusse",
+        "La guerre de Succession d'Angleterre",
+        "La guerre de Succession de Russie"
+      ],
+      "explanation": "Les 3 guerres de la leçon : la guerre de Succession d'Espagne, la guerre de Succession d'Autriche et la guerre de Sept Ans."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Quelle autre guerre de succession est citée dans la leçon ?",
+      "canonical": "La guerre de Succession d'Autriche",
+      "wrong": [
+        "La guerre de Succession du Portugal",
+        "La guerre de Succession de Prusse",
+        "La guerre de Succession de Russie",
+        "La guerre de Succession de France"
+      ],
+      "explanation": "Les 3 guerres de la leçon : la guerre de Succession d'Espagne, la guerre de Succession d'Autriche et la guerre de Sept Ans."
+    },
+    {
+      "theme": "Chapitre 1 · I. Des États européens rivaux",
+      "type": "cours",
+      "source": "Quelles sont les 3 guerres entre puissances européennes vues dans la leçon ?",
+      "canonical": "Succession d'Espagne, Succession d'Autriche, guerre de Sept Ans",
+      "wrong": [
+        "Guerre de Cent Ans, guerre de Trente Ans, guerre de Sept Ans",
+        "Succession d'Espagne, guerre de Cent Ans, guerre de Sécession",
+        "Succession de Prusse, Succession de Russie, guerre de Sept Ans",
+        "Guerre de Trente Ans, Succession d'Autriche, Première Guerre mondiale"
+      ],
+      "explanation": "Les 3 guerres de la leçon : la guerre de Succession d'Espagne, la guerre de Succession d'Autriche et la guerre de Sept Ans."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Au XVIIIe siècle, que possèdent les États d'Europe dans le reste du monde ?",
+      "canonical": "D'importants domaines coloniaux",
+      "wrong": [
+        "Seulement quelques ports, sans territoire",
+        "Rien : ils restent en Europe",
+        "Des alliances avec des républiques",
+        "Des royaumes en Afrique gouvernés par leurs rois"
+      ],
+      "explanation": "Les États d'Europe possèdent d'importants domaines coloniaux : de grands empires coloniaux."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Quelles sont les colonies du royaume de France ?",
+      "canonical": "La Nouvelle-France, la Louisiane et les Antilles",
+      "wrong": [
+        "L'Amérique du Nord, l'Inde et l'Océanie",
+        "La Nouvelle-Grenade et la Nouvelle-Espagne",
+        "Le Brésil, l'Angola et le Mozambique",
+        "L'Insulinde (les Indes néerlandaises)"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Quelles sont les colonies du royaume d'Angleterre ?",
+      "canonical": "L'Amérique du Nord, l'Inde et l'Océanie",
+      "wrong": [
+        "La Nouvelle-France, la Louisiane et les Antilles",
+        "La Nouvelle-Grenade et la Nouvelle-Espagne",
+        "Le Brésil, l'Angola et le Mozambique",
+        "L'Insulinde (les Indes néerlandaises)"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Quelles sont les colonies du royaume d'Espagne ?",
+      "canonical": "La Nouvelle-Grenade et la Nouvelle-Espagne",
+      "wrong": [
+        "La Nouvelle-France, la Louisiane et les Antilles",
+        "L'Amérique du Nord, l'Inde et l'Océanie",
+        "Le Brésil, l'Angola et le Mozambique",
+        "L'Insulinde (les Indes néerlandaises)"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Quelles sont les colonies du royaume du Portugal ?",
+      "canonical": "Le Brésil, l'Angola et le Mozambique",
+      "wrong": [
+        "La Nouvelle-France, la Louisiane et les Antilles",
+        "L'Amérique du Nord, l'Inde et l'Océanie",
+        "La Nouvelle-Grenade et la Nouvelle-Espagne",
+        "L'Insulinde (les Indes néerlandaises)"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Quelles sont les colonies de la République des Provinces-Unies ?",
+      "canonical": "L'Insulinde (les Indes néerlandaises)",
+      "wrong": [
+        "La Nouvelle-France, la Louisiane et les Antilles",
+        "L'Amérique du Nord, l'Inde et l'Océanie",
+        "La Nouvelle-Grenade et la Nouvelle-Espagne",
+        "Le Brésil, l'Angola et le Mozambique"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "À quel État appartient le Brésil ?",
+      "canonical": "Le royaume du Portugal",
+      "wrong": [
+        "Le royaume de France",
+        "Le royaume d'Angleterre",
+        "Le royaume d'Espagne",
+        "La République des Provinces-Unies"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "À quel État appartient l'Insulinde (les Indes néerlandaises) ?",
+      "canonical": "La République des Provinces-Unies",
+      "wrong": [
+        "Le royaume de France",
+        "Le royaume d'Angleterre",
+        "Le royaume d'Espagne",
+        "Le royaume du Portugal"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "À quel État appartient la Nouvelle-Espagne ?",
+      "canonical": "Le royaume d'Espagne",
+      "wrong": [
+        "Le royaume de France",
+        "Le royaume d'Angleterre",
+        "Le royaume du Portugal",
+        "La République des Provinces-Unies"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "À quel État appartient la Nouvelle-Grenade ?",
+      "canonical": "Le royaume d'Espagne",
+      "wrong": [
+        "Le royaume de France",
+        "Le royaume d'Angleterre",
+        "Le royaume du Portugal",
+        "La République des Provinces-Unies"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "D'après la leçon, à quel État appartient la Louisiane ?",
+      "canonical": "Le royaume de France",
+      "wrong": [
+        "Le royaume d'Angleterre",
+        "Le royaume d'Espagne",
+        "Le royaume du Portugal",
+        "La République des Provinces-Unies"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "D'après la leçon, à quel État appartient la Nouvelle-France ?",
+      "canonical": "Le royaume de France",
+      "wrong": [
+        "Le royaume d'Angleterre",
+        "Le royaume d'Espagne",
+        "Le royaume du Portugal",
+        "La République des Provinces-Unies"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "D'après la leçon, à quel État appartient l'Inde ?",
+      "canonical": "Le royaume d'Angleterre",
+      "wrong": [
+        "Le royaume de France",
+        "Le royaume d'Espagne",
+        "Le royaume du Portugal",
+        "La République des Provinces-Unies"
+      ],
+      "explanation": "La leçon : l'Angleterre a l'Amérique du Nord, l'Inde (et l'Océanie) ; la France la Nouvelle-France, la Louisiane et les Antilles ; l'Espagne la Nouvelle-Grenade et la Nouvelle-Espagne ; le Portugal le Brésil (et l'Angola, le Mozambique) ; les Provinces-Unies l'Insulinde."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Quel pays d'aujourd'hui correspond à l'Insulinde, la colonie des Provinces-Unies ?",
+      "canonical": "L'Indonésie",
+      "wrong": [
+        "L'Inde",
+        "Le Viêt Nam",
+        "Madagascar",
+        "Le Brésil"
+      ],
+      "explanation": "L'Insulinde (les Indes néerlandaises), aujourd'hui l'Indonésie."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Où la France et l'Angleterre ouvrent-elles progressivement de nombreux comptoirs ?",
+      "canonical": "En Afrique, en Amérique et en Asie",
+      "wrong": [
+        "Seulement en Europe",
+        "Seulement en Amérique",
+        "En Russie et en Prusse",
+        "En Océanie seulement"
+      ],
+      "explanation": "La France et l'Angleterre ouvrent progressivement de nombreux comptoirs en Afrique, en Amérique et en Asie."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "Que provoquent entre la France et l'Angleterre leurs nombreux comptoirs ?",
+      "canonical": "Une rivalité féroce",
+      "wrong": [
+        "Une alliance durable",
+        "Leur union en un seul royaume",
+        "La fin de leurs flottes",
+        "L'abolition de l'esclavage"
+      ],
+      "explanation": "Ces comptoirs affirment leur puissance et provoquent entre elles une rivalité féroce."
+    },
+    {
+      "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
+      "type": "cours",
+      "source": "D'après la leçon, quelles sont les 2 principales puissances coloniales à la fin du XVIIIe siècle ?",
+      "canonical": "La France et l'Angleterre",
+      "wrong": [
+        "La Prusse et l'Autriche",
+        "La Russie et l'Empire ottoman",
+        "Les Provinces-Unies et la Prusse",
+        "L'Autriche et la Russie"
+      ],
+      "explanation": "À la fin du XVIIIe siècle, la France et l'Angleterre sont les 2 principales puissances coloniales."
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Sur quoi les États européens s'appuient-ils pour dominer le commerce ?",
+      "canonical": "Sur leurs comptoirs et leurs colonies",
+      "wrong": [
+        "Sur leurs universités et leurs églises",
+        "Sur leurs armées de terre seulement",
+        "Sur les royaumes d'Afrique",
+        "Sur l'Empire ottoman"
+      ],
+      "explanation": "« Les États européens s'appuient sur leurs comptoirs et leurs colonies pour dominer le commerce. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Pour contrôler l'accès à leurs colonies, que possèdent les puissances coloniales ?",
+      "canonical": "Des flottes (militaires et commerciales) importantes",
+      "wrong": [
+        "De grandes armées de terre",
+        "Des routes à travers l'Asie",
+        "Des murailles autour de leurs ports",
+        "Des alliances avec les royaumes d'Afrique"
+      ],
+      "explanation": "« Pour contrôler l'accès à leurs colonies, les puissances coloniales possèdent des flottes (militaires et commerciales) importantes. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Quelles sortes de flottes possèdent les puissances coloniales ?",
+      "canonical": "Des flottes militaires et commerciales",
+      "wrong": [
+        "Seulement des flottes militaires",
+        "Seulement des flottes commerciales",
+        "Des flottes de pêche",
+        "Aucune : elles louent les navires des autres"
+      ],
+      "explanation": "« Pour contrôler l'accès à leurs colonies, les puissances coloniales possèdent des flottes (militaires et commerciales) importantes. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Par qui les échanges sont-ils progressivement contrôlés ?",
+      "canonical": "Par des compagnies de commerce",
+      "wrong": [
+        "Par les royaumes d'Afrique",
+        "Par l'Église",
+        "Par les colons d'Amérique",
+        "Par les esclaves affranchis"
+      ],
+      "explanation": "« Les échanges sont, dès lors, progressivement contrôlés par des compagnies de commerce. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Comment les Européens font-ils du commerce avec l'Asie ?",
+      "canonical": "En passant par le sud de l'Afrique",
+      "wrong": [
+        "En traversant le Sahara",
+        "En traversant la Russie",
+        "En passant par le nord de l'Amérique",
+        "En traversant la mer Baltique"
+      ],
+      "explanation": "« Les Européens font du commerce avec l'Asie en passant par le sud de l'Afrique mais le XVIIIe siècle voit surtout l'essor des échanges avec l'Amérique à travers le commerce triangulaire. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Au XVIIIe siècle, avec quel continent les échanges connaissent-ils surtout un essor ?",
+      "canonical": "L'Amérique",
+      "wrong": [
+        "L'Asie",
+        "L'Océanie",
+        "L'Antarctique",
+        "L'Afrique du Nord"
+      ],
+      "explanation": "« Les Européens font du commerce avec l'Asie en passant par le sud de l'Afrique mais le XVIIIe siècle voit surtout l'essor des échanges avec l'Amérique à travers le commerce triangulaire. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "À travers quel commerce les échanges avec l'Amérique se développent-ils ?",
+      "canonical": "Le commerce triangulaire",
+      "wrong": [
+        "La route de la soie",
+        "La traite orientale",
+        "Le commerce des épices par la mer Rouge",
+        "Le commerce avec l'Asie"
+      ],
+      "explanation": "« Les Européens font du commerce avec l'Asie en passant par le sud de l'Afrique mais le XVIIIe siècle voit surtout l'essor des échanges avec l'Amérique à travers le commerce triangulaire. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Qui sont les grands bénéficiaires de ces échanges ?",
+      "canonical": "Les ports européens de la façade atlantique et les marchands européens",
+      "wrong": [
+        "Les royaumes d'Afrique et leurs rois",
+        "Les esclaves",
+        "Les paysans européens",
+        "Les ports de la mer Méditerranée"
+      ],
+      "explanation": "« Les grands bénéficiaires de ces échanges sont des ports européens de la façade atlantique (Bordeaux, Nantes, Liverpool, Londres, Lisbonne…) et les marchands européens qui s'enrichissent et affirment leur importance dans la société. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Lequel de ces ports est un port de la façade atlantique cité dans le cours ?",
+      "canonical": "Nantes",
+      "wrong": [
+        "Marseille",
+        "Venise",
+        "Gênes",
+        "Naples"
+      ],
+      "explanation": "« Les grands bénéficiaires de ces échanges sont des ports européens de la façade atlantique (Bordeaux, Nantes, Liverpool, Londres, Lisbonne…) et les marchands européens qui s'enrichissent et affirment leur importance dans la société. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Lequel de ces ports profite du commerce de la façade atlantique, d'après le cours ?",
+      "canonical": "Bordeaux",
+      "wrong": [
+        "Marseille",
+        "Venise",
+        "Saint-Pétersbourg",
+        "Constantinople"
+      ],
+      "explanation": "« Les grands bénéficiaires de ces échanges sont des ports européens de la façade atlantique (Bordeaux, Nantes, Liverpool, Londres, Lisbonne…) et les marchands européens qui s'enrichissent et affirment leur importance dans la société. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Quel port étranger de la façade atlantique le cours cite-t-il ?",
+      "canonical": "Lisbonne",
+      "wrong": [
+        "Venise",
+        "Gênes",
+        "Naples",
+        "Saint-Pétersbourg"
+      ],
+      "explanation": "« Les grands bénéficiaires de ces échanges sont des ports européens de la façade atlantique (Bordeaux, Nantes, Liverpool, Londres, Lisbonne…) et les marchands européens qui s'enrichissent et affirment leur importance dans la société. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Quelle liste ne contient que des ports de la façade atlantique cités dans le cours ?",
+      "canonical": "Bordeaux, Nantes, Liverpool, Londres, Lisbonne",
+      "wrong": [
+        "Marseille, Venise, Gênes, Naples, Lisbonne",
+        "Bordeaux, Marseille, Venise, Londres, Nantes",
+        "Saint-Pétersbourg, Venise, Liverpool, Gênes, Naples",
+        "Marseille, Gênes, Naples, Venise, Constantinople"
+      ],
+      "explanation": "« Les grands bénéficiaires de ces échanges sont des ports européens de la façade atlantique (Bordeaux, Nantes, Liverpool, Londres, Lisbonne…) et les marchands européens qui s'enrichissent et affirment leur importance dans la société. »"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "type": "cours",
+      "source": "Que font les marchands européens grâce à ces échanges ?",
+      "canonical": "Ils s'enrichissent et affirment leur importance dans la société",
+      "wrong": [
+        "Ils s'appauvrissent et perdent leur place dans la société",
+        "Ils deviennent rois",
+        "Ils quittent l'Europe pour s'installer en Afrique",
+        "Ils font abolir l'esclavage"
+      ],
+      "explanation": "« Les grands bénéficiaires de ces échanges sont des ports européens de la façade atlantique (Bordeaux, Nantes, Liverpool, Londres, Lisbonne…) et les marchands européens qui s'enrichissent et affirment leur importance dans la société. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Qui organise les premières traites négrières ?",
+      "canonical": "Les Arabes",
+      "wrong": [
+        "Les Européens",
+        "Les colons d'Amérique",
+        "Les Chinois",
+        "Les Russes"
+      ],
+      "explanation": "« Les premières traites négrières sont organisées par les Arabes à partir du VIIe siècle (traite orientale ou musulmane, à travers le Sahara et la mer Rouge). »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "À partir de quel siècle les premières traites négrières sont-elles organisées ?",
+      "canonical": "Le VIIe siècle",
+      "wrong": [
+        "Le Ier siècle",
+        "Le XIIe siècle",
+        "Le XVIe siècle",
+        "Le XVIIIe siècle"
+      ],
+      "explanation": "« Les premières traites négrières sont organisées par les Arabes à partir du VIIe siècle (traite orientale ou musulmane, à travers le Sahara et la mer Rouge). »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Comment appelle-t-on la traite organisée par les Arabes ?",
+      "canonical": "La traite orientale (ou musulmane)",
+      "wrong": [
+        "La traite atlantique",
+        "Le commerce triangulaire",
+        "La traite occidentale",
+        "La traite du Pacifique"
+      ],
+      "explanation": "« Les premières traites négrières sont organisées par les Arabes à partir du VIIe siècle (traite orientale ou musulmane, à travers le Sahara et la mer Rouge). »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Par où passe la traite orientale ?",
+      "canonical": "À travers le Sahara et la mer Rouge",
+      "wrong": [
+        "À travers l'océan Atlantique",
+        "Par le sud de l'Afrique",
+        "À travers l'océan Pacifique",
+        "Par la mer Baltique"
+      ],
+      "explanation": "« Les premières traites négrières sont organisées par les Arabes à partir du VIIe siècle (traite orientale ou musulmane, à travers le Sahara et la mer Rouge). »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "À partir de quel siècle les Européens se livrent-ils à leur tour à la traite négrière ?",
+      "canonical": "Le XVIe siècle",
+      "wrong": [
+        "Le VIIe siècle",
+        "Le XIe siècle",
+        "Le XVIIIe siècle",
+        "Le XIXe siècle"
+      ],
+      "explanation": "« À partir du XVIe siècle, les Européens, à leur tour, se livrent à ce commerce, mais c'est au XVIIIe que ce commerce prend une ampleur considérable : on parle de traite atlantique. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "À quel siècle la traite des Européens prend-elle une ampleur considérable ?",
+      "canonical": "Le XVIIIe siècle",
+      "wrong": [
+        "Le VIIe siècle",
+        "Le XIIe siècle",
+        "Le XVIe siècle",
+        "Le XXe siècle"
+      ],
+      "explanation": "« À partir du XVIe siècle, les Européens, à leur tour, se livrent à ce commerce, mais c'est au XVIIIe que ce commerce prend une ampleur considérable : on parle de traite atlantique. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Comment appelle-t-on la traite organisée par les Européens ?",
+      "canonical": "La traite atlantique",
+      "wrong": [
+        "La traite orientale",
+        "La traite musulmane",
+        "La route de la soie",
+        "La traite du Sahara"
+      ],
+      "explanation": "« À partir du XVIe siècle, les Européens, à leur tour, se livrent à ce commerce, mais c'est au XVIIIe que ce commerce prend une ampleur considérable : on parle de traite atlantique. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Entre quels siècles a lieu la traite atlantique ?",
+      "canonical": "Entre le XVIe et le XIXe siècle",
+      "wrong": [
+        "Entre le VIIe et le Xe siècle",
+        "Entre le XIIe et le XIVe siècle",
+        "Seulement au XVIIIe siècle",
+        "Entre le XIXe et le XXe siècle"
+      ],
+      "explanation": "« Cette traite atlantique aurait véhiculé entre le XVIe et le XIXe siècle entre 12 et 16 millions d'Africains vers l'Amérique, dont 6 millions environ dans le seul XVIIIe siècle. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Combien d'Africains la traite atlantique aurait-elle emmenés vers l'Amérique entre le XVIe et le XIXe siècle ?",
+      "canonical": "Entre 12 et 16 millions",
+      "wrong": [
+        "Environ 6 millions",
+        "Entre 1 et 2 millions",
+        "Entre 50 et 60 millions",
+        "Environ 100 000"
+      ],
+      "explanation": "« Cette traite atlantique aurait véhiculé entre le XVIe et le XIXe siècle entre 12 et 16 millions d'Africains vers l'Amérique, dont 6 millions environ dans le seul XVIIIe siècle. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Combien d'Africains la traite atlantique a-t-elle emmenés vers l'Amérique au seul XVIIIe siècle ?",
+      "canonical": "Environ 6 millions",
+      "wrong": [
+        "Entre 12 et 16 millions",
+        "Environ 600 000",
+        "Environ 1 million",
+        "Environ 60 millions"
+      ],
+      "explanation": "« Cette traite atlantique aurait véhiculé entre le XVIe et le XIXe siècle entre 12 et 16 millions d'Africains vers l'Amérique, dont 6 millions environ dans le seul XVIIIe siècle. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Vers quel continent la traite atlantique emmène-t-elle les Africains ?",
+      "canonical": "L'Amérique",
+      "wrong": [
+        "L'Europe",
+        "L'Asie",
+        "L'Océanie",
+        "L'Afrique du Nord"
+      ],
+      "explanation": "« Cette traite atlantique aurait véhiculé entre le XVIe et le XIXe siècle entre 12 et 16 millions d'Africains vers l'Amérique, dont 6 millions environ dans le seul XVIIIe siècle. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Commerce triangulaire : d'où partent les navires ?",
+      "canonical": "D'Europe",
+      "wrong": [
+        "D'Afrique",
+        "D'Amérique",
+        "D'Asie",
+        "D'Océanie"
+      ],
+      "explanation": "« Partant d'Europe, des navires chargés de marchandises (textile, vaisselle, armes, alcool) accostent au littoral ouest de l'Afrique. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Commerce triangulaire : de quoi sont chargés les navires qui partent d'Europe ?",
+      "canonical": "De textile, vaisselle, armes et alcool",
+      "wrong": [
+        "De coton, tabac, café et cacao",
+        "D'esclaves",
+        "D'épices et de soie d'Asie",
+        "D'or et d'argent d'Amérique"
+      ],
+      "explanation": "« Partant d'Europe, des navires chargés de marchandises (textile, vaisselle, armes, alcool) accostent au littoral ouest de l'Afrique. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Commerce triangulaire : où accostent les navires partis d'Europe ?",
+      "canonical": "Sur le littoral ouest de l'Afrique",
+      "wrong": [
+        "Sur le littoral est de l'Afrique",
+        "Aux Antilles",
+        "En Inde",
+        "Au sud de l'Afrique"
+      ],
+      "explanation": "« Partant d'Europe, des navires chargés de marchandises (textile, vaisselle, armes, alcool) accostent au littoral ouest de l'Afrique. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Contre quoi les négriers échangent-ils leurs marchandises en Afrique ?",
+      "canonical": "Contre des esclaves",
+      "wrong": [
+        "Contre du coton et du tabac",
+        "Contre des épices",
+        "Contre des navires",
+        "Contre de la vaisselle"
+      ],
+      "explanation": "« Les négriers échangent alors leurs marchandises contre des esclaves, le plus souvent captifs de guerre entre royaumes d'Afrique. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Qui sont le plus souvent les esclaves achetés par les négriers ?",
+      "canonical": "Des captifs de guerre entre royaumes d'Afrique",
+      "wrong": [
+        "Des prisonniers européens",
+        "Des colons d'Amérique",
+        "Des marins des navires négriers",
+        "Des marchands arabes du Sahara"
+      ],
+      "explanation": "« Les négriers échangent alors leurs marchandises contre des esclaves, le plus souvent captifs de guerre entre royaumes d'Afrique. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Comment appelle-t-on les marchands qui achètent et vendent des esclaves ?",
+      "canonical": "Les négriers",
+      "wrong": [
+        "Les colons",
+        "Les souverains",
+        "Les captifs",
+        "Les monarques"
+      ],
+      "explanation": "« Les négriers échangent alors leurs marchandises contre des esclaves, le plus souvent captifs de guerre entre royaumes d'Afrique. » « Une fois en Amérique, les négriers vendent leurs esclaves aux colons les plus offrants et chargent leurs bateaux de produits coloniaux (coton, tabac, café, cacao…) qu'ils ramènent et écoulent en Europe. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Comment les esclaves sont-ils acheminés vers l'Amérique ?",
+      "canonical": "Via l'océan Atlantique, dans des conditions épouvantables",
+      "wrong": [
+        "À pied, à travers le Sahara",
+        "Via la mer Rouge, vers l'Asie",
+        "Via l'océan Indien, vers l'Inde",
+        "Via la Méditerranée, vers l'Europe"
+      ],
+      "explanation": "« Les esclaves sont acheminés via l'océan Atlantique vers l'Amérique dans des conditions épouvantables. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Une fois en Amérique, à qui les négriers vendent-ils leurs esclaves ?",
+      "canonical": "Aux colons les plus offrants",
+      "wrong": [
+        "Aux rois d'Afrique",
+        "Aux marchands arabes",
+        "Aux compagnies de commerce d'Asie",
+        "Aux ports européens"
+      ],
+      "explanation": "« Une fois en Amérique, les négriers vendent leurs esclaves aux colons les plus offrants et chargent leurs bateaux de produits coloniaux (coton, tabac, café, cacao…) qu'ils ramènent et écoulent en Europe. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Une fois les esclaves vendus en Amérique, de quoi les négriers chargent-ils leurs bateaux ?",
+      "canonical": "De produits coloniaux",
+      "wrong": [
+        "D'autres esclaves",
+        "De textile, d'armes et d'alcool",
+        "D'épices d'Asie",
+        "De rien : ils repartent vides"
+      ],
+      "explanation": "« Une fois en Amérique, les négriers vendent leurs esclaves aux colons les plus offrants et chargent leurs bateaux de produits coloniaux (coton, tabac, café, cacao…) qu'ils ramènent et écoulent en Europe. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Quelle liste ne contient que des produits coloniaux cités dans le cours ?",
+      "canonical": "Coton, tabac, café, cacao",
+      "wrong": [
+        "Textile, vaisselle, armes, alcool",
+        "Épices, soie, thé, porcelaine",
+        "Blé, vin, fromage, laine",
+        "Or, argent, diamants, ivoire"
+      ],
+      "explanation": "« Une fois en Amérique, les négriers vendent leurs esclaves aux colons les plus offrants et chargent leurs bateaux de produits coloniaux (coton, tabac, café, cacao…) qu'ils ramènent et écoulent en Europe. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Que font les négriers des produits coloniaux ?",
+      "canonical": "Ils les ramènent et les écoulent (les vendent) en Europe",
+      "wrong": [
+        "Ils les échangent en Afrique contre des esclaves",
+        "Ils les gardent en Amérique",
+        "Ils les apportent en Asie",
+        "Ils les donnent aux colons"
+      ],
+      "explanation": "« Une fois en Amérique, les négriers vendent leurs esclaves aux colons les plus offrants et chargent leurs bateaux de produits coloniaux (coton, tabac, café, cacao…) qu'ils ramènent et écoulent en Europe. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Dans quel ordre les navires du commerce triangulaire font-ils leur circuit ?",
+      "canonical": "Europe → Afrique → Amérique → Europe",
+      "wrong": [
+        "Europe → Amérique → Afrique → Europe",
+        "Afrique → Europe → Amérique → Afrique",
+        "Europe → Asie → Amérique → Europe",
+        "Amérique → Afrique → Asie → Amérique"
+      ],
+      "explanation": "Europe → Afrique : marchandises contre esclaves. Afrique → Amérique : les esclaves traversent l'Atlantique et sont vendus aux colons. Amérique → Europe : les produits coloniaux sont ramenés et vendus en Europe."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Comment appelle-t-on le circuit Europe → Afrique → Amérique → Europe ?",
+      "canonical": "Le commerce triangulaire",
+      "wrong": [
+        "La traite orientale",
+        "La route de la soie",
+        "Le commerce des comptoirs",
+        "La route des épices"
+      ],
+      "explanation": "« Pour désigner ce circuit, on parle de commerce triangulaire. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Commerce triangulaire : pendant quelle étape les esclaves traversent-ils l'Atlantique ?",
+      "canonical": "Afrique → Amérique",
+      "wrong": [
+        "Europe → Afrique",
+        "Amérique → Europe",
+        "Europe → Amérique",
+        "Afrique → Europe"
+      ],
+      "explanation": "Europe → Afrique : marchandises contre esclaves. Afrique → Amérique : les esclaves traversent l'Atlantique et sont vendus aux colons. Amérique → Europe : les produits coloniaux sont ramenés et vendus en Europe."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Commerce triangulaire : que transportent les navires de l'Europe vers l'Afrique ?",
+      "canonical": "Des marchandises (textile, vaisselle, armes, alcool)",
+      "wrong": [
+        "Des esclaves",
+        "Des produits coloniaux (coton, tabac, café, cacao)",
+        "Des épices d'Asie",
+        "Rien : ils partent vides"
+      ],
+      "explanation": "Europe → Afrique : marchandises contre esclaves. Afrique → Amérique : les esclaves traversent l'Atlantique et sont vendus aux colons. Amérique → Europe : les produits coloniaux sont ramenés et vendus en Europe."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Commerce triangulaire : que transportent les navires de l'Amérique vers l'Europe ?",
+      "canonical": "Des produits coloniaux (coton, tabac, café, cacao…)",
+      "wrong": [
+        "Des esclaves",
+        "Des marchandises (textile, vaisselle, armes, alcool)",
+        "Des épices d'Asie",
+        "Rien : ils reviennent vides"
+      ],
+      "explanation": "Europe → Afrique : marchandises contre esclaves. Afrique → Amérique : les esclaves traversent l'Atlantique et sont vendus aux colons. Amérique → Europe : les produits coloniaux sont ramenés et vendus en Europe."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "En quelle année l'esclavage est-il aboli en France ?",
+      "canonical": "1848",
+      "wrong": [
+        "1789",
+        "1815",
+        "1870",
+        "1905"
+      ],
+      "explanation": "« L'esclavage est aboli en France en 1848 sous l'impulsion de Victor Schœlcher. »"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "type": "cours",
+      "source": "Sous l'impulsion de qui l'esclavage est-il aboli en France ?",
+      "canonical": "Victor Schœlcher",
+      "wrong": [
+        "Napoléon Bonaparte",
+        "Louis XIV",
+        "Jules Ferry",
+        "Jean Jaurès"
+      ],
+      "explanation": "« L'esclavage est aboli en France en 1848 sous l'impulsion de Victor Schœlcher. »"
+    }
+  ]
+}
