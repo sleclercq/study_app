@@ -28,6 +28,9 @@ latin/4e/IMG_6142.heic                 fiche « Vocabulaire chthonien », séque
 nsi/1re/IMG_5980..5991                 polycopié « Introduction à Python », pages 3 à 14 = NSI/introduction_python.json
 histoire/4e/IMG_5992                   cahier d'histoire, chapitre 1 (L'Europe et le monde au XVIIIe), la leçon = histoire/cours_4e.json
 histoire/4e/IMG_5994                   cahier d'histoire, chapitre 1, les exercices 1 à 5
+histoire/4e/IMG_6339, IMG_6340,        ajout du 09/12/2026 : II. B (contrôle des échanges), III (esclavage et
+    « IMG_6340 2 »                     traite), paragraphe sur le commerce triangulaire, abolition de 1848
+                                       = histoire/cours_4e.json
 geographie/1re/IMG_6079..6093          cahier de géographie, chapitre 2 (la métropolisation), sans IMG_6091
                                        = geographie/metropolisation.json et metropolisation_qcm.json
 geographie/specs_metropolisation.md    la leçon transcrite, les doutes du cahier et les décisions prises

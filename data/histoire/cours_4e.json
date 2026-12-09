@@ -4,6 +4,8 @@
     "",
     "Questions tirées du cahier d'histoire (photos du 12/10/2026 rangées dans",
     "data/_sources/histoire/4e/ : IMG_5992 = la leçon, IMG_5994 = les exercices).",
+    "Ajout du 09/12/2026 : IMG_6339 (II. B et III. A-B), IMG_6340 (paragraphe sur",
+    "le commerce triangulaire), « IMG_6340 2 » (l'abolition de 1848).",
     "",
     "FORMAT (kind flashcard) : chaque entrée de 'words' est une carte.",
     "  theme     : « Chapitre N · partie » ; l'écran de choix coche une partie entière",
@@ -27,7 +29,15 @@
     "  - Sous les 6 puissances, la leçon liste sans titre l'Empire ottoman, le Portugal",
     "    et l'Espagne : la carte les cite sans dire ce qu'ils sont.",
     "  - La page de droite de la leçon (« puissance... état... influence... les",
-    "    autres États ») n'est pas photographiée : rien n'en est tiré."
+    "    autres États ») n'est pas photographiée : rien n'en est tiré.",
+    "  - II. B : le cahier écrit « déf : » sans définition dessous (sans doute",
+    "    « compagnie de commerce ») : pas de carte de définition.",
+    "  - Paragraphe sur le commerce triangulaire : les produits coloniaux sont",
+    "    « coton, vaisselle, tabac, café, cacao » ; « vaisselle » est recopié de la",
+    "    ligne des marchandises d'Europe (on attendrait le sucre) : la carte ne le",
+    "    garde pas et n'ajoute pas le sucre.",
+    "  - III. A ne tient qu'en une phrase : III. A et III. B (avec le paragraphe et",
+    "    l'abolition) forment une seule partie « III. Esclavage et traite »."
   ],
   "slug": "histoire_cours_4e",
   "name": "Histoire - Le cours",
@@ -181,6 +191,146 @@
       "theme": "Chapitre 1 · II. A. De grands empires coloniaux",
       "source": "À la fin du XVIIIe siècle, quelles sont les 2 principales puissances coloniales ?",
       "canonical": "La France et l'Angleterre."
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "source": "Sur quoi les États européens s'appuient-ils pour dominer le commerce ?",
+      "canonical": "Sur leurs comptoirs et leurs colonies."
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "source": "Pour contrôler l'accès à leurs colonies, que possèdent les puissances coloniales ?",
+      "canonical": "Des flottes (militaires et commerciales) importantes."
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "source": "Par qui les échanges sont-ils progressivement contrôlés ?",
+      "canonical": "Par des compagnies de commerce."
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "source": "Comment les Européens font-ils du commerce avec l'Asie ?",
+      "canonical": "En passant par le sud de l'Afrique."
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "source": "Au XVIIIe siècle, avec quel continent les échanges connaissent-ils surtout un essor ?",
+      "canonical": "Avec l'Amérique, à travers le commerce triangulaire."
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "source": "Qui sont les grands bénéficiaires de ces échanges ?",
+      "canonical": "Les ports européens de la façade atlantique et les marchands européens."
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "source": "Cite des ports européens de la façade atlantique qui profitent de ces échanges.",
+      "canonical": "Bordeaux, Nantes, Liverpool, Londres, Lisbonne…"
+    },
+    {
+      "theme": "Chapitre 1 · II. B. Le contrôle des échanges mondiaux",
+      "source": "Que font les marchands européens grâce à ces échanges ?",
+      "canonical": "Ils s'enrichissent et affirment leur importance dans la société."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Qui organise les premières traites négrières, et à partir de quand ?",
+      "canonical": "Les Arabes, à partir du VIIe siècle."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Comment appelle-t-on la traite organisée par les Arabes ?",
+      "canonical": "La traite orientale (ou musulmane)."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Par où passe la traite orientale ?",
+      "canonical": "À travers le Sahara et la mer Rouge."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "À partir de quel siècle les Européens se livrent-ils à leur tour à la traite négrière ?",
+      "canonical": "À partir du XVIe siècle."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "À quel siècle la traite des Européens prend-elle une ampleur considérable ?",
+      "canonical": "Au XVIIIe siècle."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Comment appelle-t-on la traite organisée par les Européens ?",
+      "canonical": "La traite atlantique."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Combien d'Africains la traite atlantique aurait-elle emmenés vers l'Amérique entre le XVIe et le XIXe siècle ?",
+      "canonical": "Entre 12 et 16 millions."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Combien d'Africains la traite atlantique a-t-elle emmenés vers l'Amérique au seul XVIIIe siècle ?",
+      "canonical": "Environ 6 millions."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Commerce triangulaire : d'où partent les navires, et chargés de quoi ?",
+      "canonical": "D'Europe, chargés de marchandises (textile, vaisselle, armes, alcool)."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Commerce triangulaire : où accostent les navires partis d'Europe ?",
+      "canonical": "Sur le littoral ouest de l'Afrique."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Contre quoi les négriers échangent-ils leurs marchandises en Afrique ?",
+      "canonical": "Contre des esclaves."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Qui sont le plus souvent les esclaves achetés par les négriers ?",
+      "canonical": "Des captifs de guerre entre royaumes d'Afrique."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Comment les esclaves sont-ils acheminés vers l'Amérique ?",
+      "canonical": "Via l'océan Atlantique, dans des conditions épouvantables."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Une fois en Amérique, que font les négriers ?",
+      "canonical": "Ils vendent leurs esclaves aux colons les plus offrants et chargent leurs bateaux de produits coloniaux."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Cite des produits coloniaux rapportés d'Amérique.",
+      "canonical": "Coton, tabac, café, cacao…"
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Que font les négriers des produits coloniaux ?",
+      "canonical": "Ils les ramènent et les écoulent (les vendent) en Europe."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Comment appelle-t-on le circuit Europe → Afrique → Amérique → Europe ?",
+      "canonical": "Le commerce triangulaire."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Raconte les 3 étapes du commerce triangulaire.",
+      "canonical": "1. Europe → Afrique : des marchandises échangées contre des esclaves.\n2. Afrique → Amérique : les esclaves traversent l'Atlantique et sont vendus aux colons.\n3. Amérique → Europe : les produits coloniaux sont ramenés et vendus en Europe."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "En quelle année l'esclavage est-il aboli en France ?",
+      "canonical": "En 1848."
+    },
+    {
+      "theme": "Chapitre 1 · III. Esclavage et traite",
+      "source": "Sous l'impulsion de qui l'esclavage est-il aboli en France ?",
+      "canonical": "De Victor Schœlcher."
     }
   ]
 }
