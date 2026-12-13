@@ -7,10 +7,11 @@
  *   POST   /api/quizzes         publish a draft: {draft_id, slug, form, entries}
  *   DELETE /api/quizzes/<slug>  hide a quiz
  *
- * Who may call it: the devices that hold a client certificate, like the rest of
- * the site. The WAF rule of the zone already blocks the others; it is checked
- * again here because a generation costs money, so a mistake in that rule must
- * not open it to everyone.
+ * Who may call it: the devices that hold a client certificate, and those at an
+ * address of HOME_IPS (a phone that cannot have one), like the rest of the site.
+ * The WAF rule of the zone already blocks the others; it is checked again here
+ * because a generation costs money, so a mistake in that rule must not open it
+ * to everyone. An address has to be allowed in both places.
  */
 
 import Anthropic from "@anthropic-ai/sdk";
@@ -28,8 +29,24 @@ const json = (body, status = 200) =>
 
 const fail = (message, status) => json({ error: message }, status);
 
-const hasCertificate = (request, env) =>
-  env.LOCAL_DEV === "1" || request.cf?.tlsClientAuth?.certVerified === "SUCCESS";
+/** An IPv4 address as it is; of an IPv6 one, the first 4 groups: the home, whatever the device. */
+function network(address) {
+  const ip = address.trim().toLowerCase().replace(/\/64$/, "");
+  if (!ip.includes(":")) return ip;
+  const [start, end] = ip.split("::").map((part) => part.split(":").filter(Boolean));
+  const groups = end ? [...start, ...Array(Math.max(0, 8 - start.length - end.length)).fill("0"), ...end] : start;
+  return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, "")).join(":");
+}
+
+/** HOME_IPS: "192.0.2.1, 2001:db8:0:1::/64". Cloudflare sets CF-Connecting-IP, a caller cannot. */
+function isHome(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  const homes = (env.HOME_IPS ?? "").split(",").filter((home) => home.trim());
+  return Boolean(ip) && homes.some((home) => network(home) === network(ip));
+}
+
+const isAllowed = (request, env) =>
+  env.LOCAL_DEV === "1" || request.cf?.tlsClientAuth?.certVerified === "SUCCESS" || isHome(request, env);
 
 /** The JSON body. Requiring the type also keeps other sites' forms out. */
 async function readBody(request) {
@@ -132,7 +149,7 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    if (!hasCertificate(request, env)) return fail("Accès refusé.", 403);
+    if (!isAllowed(request, env)) return fail("Accès refusé.", 403);
     try {
       return await api(request, env, pathname);
     } catch (error) {

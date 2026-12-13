@@ -98,6 +98,15 @@ npx wrangler secret put ANTHROPIC_API_KEY     # après le premier déploiement
 
 Le jeton `CLOUDFLARE_API_TOKEN` de GitHub doit aussi avoir le droit « D1 : Edit ».
 
+Un appareil qui ne peut pas recevoir de certificat (téléphone d'entreprise) peut passer
+par l'adresse IP de la maison. Tous les appareils du Wi-Fi ont alors accès, et il faut
+recommencer si le fournisseur change l'adresse. Elle se met à deux endroits, jamais dans
+ce dépôt :
+
+- dans la règle WAF de la zone : `and not ip.src in {192.0.2.1 2001:db8:0:1::/64}` ;
+- dans le secret `HOME_IPS` du Worker, au format `192.0.2.1, 2001:db8:0:1::/64` :
+  `npx wrangler secret put HOME_IPS`.
+
 Retrouver un quiz supprimé par erreur :
 
 ```bash

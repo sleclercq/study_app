@@ -210,6 +210,22 @@ test("a refusal, a cut answer and an empty one are explained to the child", asyn
   claude.close();
 });
 
+test("access: the home addresses, without a certificate", async () => {
+  const status = async (ip, HOME_IPS) => (await worker.fetch(
+    new Request("https://e.example/api/quizzes", { headers: ip ? { "CF-Connecting-IP": ip } : {} }),
+    environment({ LOCAL_DEV: undefined, HOME_IPS }),
+  )).status;
+  const homes = "192.0.2.1, 2001:db8:0:1::/64";
+  for (const ip of ["192.0.2.1", "2001:db8:0:1:aaaa:bbbb:cccc:dddd", "2001:DB8::1:0:0:0:5", "2001:0db8:0000:0001::9"]) {
+    assert.equal(await status(ip, homes), 200, ip);
+  }
+  for (const ip of ["192.0.2.10", "192.0.2.2", "2001:db8:0:2::5", "2001:db8::1", "::1", "", null]) {
+    assert.equal(await status(ip, homes), 403, String(ip));
+  }
+  for (const none of [undefined, "", " , "]) assert.equal(await status("192.0.2.1", none), 403);
+  assert.equal(await status(null, ""), 403);
+});
+
 test("access: a verified certificate for the API, and JSON only", async () => {
   const env = environment({ LOCAL_DEV: undefined });
   assert.equal((await call(env, "GET", "/api/quizzes")).status, 403);
