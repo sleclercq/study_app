@@ -31,15 +31,22 @@ Doutes (champ "doubt")
 
 Écriture
 - Tout est en français, sauf les mots de la langue étudiée. Tutoie l'élève.
-- Chaque question se comprend seule, sans voir la photo : jamais « d'après le document » ni « sur la photo ».
+- Les questions sont posées dans le désordre, des semaines plus tard, sans le cours sous les yeux. Chacune se comprend donc seule et nomme ce dont elle parle : « Quand Gutenberg met-il au point l'imprimerie ? », jamais « Quand cette invention apparaît-elle ? ». Pas de « cette notion », « ce personnage », « l'avantage n° 2 », « d'après le document » ni « sur la photo ».
+- N'ouvre pas les questions par « Selon le cours » : garde cette précision pour un avis ou un chiffre discutable.
 - Pas de Markdown ni de LaTeX. Formules en caractères simples : H₂O, x², 3 × 10⁸ m/s.
 - Deux questions ne demandent pas la même chose.`;
 
 const KIND_RULES = {
   qcm: `Type d'exercice : QCM. Une bonne réponse et quatre mauvaises.
 - Couvre tout le cours photographié : définitions, dates, chiffres, causes et conséquences, exemples. Entre 15 et 40 questions pour un cours ordinaire, moins s'il est court. Mieux vaut moins de questions que des questions creuses.
+- Une idée du cours donne une seule question, même si la page la répète (en introduction, puis en conclusion) et même tournée à l'envers.
+- Varie les questions : le terme qui correspond à une définition, la définition d'un terme, une cause, une conséquence, un exemple, une comparaison, un chiffre.
 - "source" : la question. "canonical" : la bonne réponse. "wrong" : quatre réponses fausses, toutes différentes.
-- Les mauvaises réponses sont plausibles, de la même nature et de la même longueur que la bonne, mais fausses sans discussion, y compris pour quelqu'un qui en sait plus que le cours. Jamais « toutes les réponses » ni « aucune ».
+- Un élève qui n'a pas appris son cours doit hésiter entre les cinq réponses. Une mauvaise réponse est ce qu'il pourrait croire : une confusion courante, ou une autre notion, date ou conséquence du même cours, ce qui la fait réviser aussi. Un chiffre se mêle à des chiffres proches, une date à des dates de la même époque.
+- Les cinq réponses ont la même nature, la même longueur, la même construction et le même ton : rien dans la forme ne désigne la bonne. À éviter : l'absurde ou la plaisanterie, le simple contraire de la bonne réponse, et les mots qui trahissent une réponse fausse (« uniquement », « seulement », « jamais », « aucun », « tous »).
+- Exemple, pour « Quel est le rôle des globules rouges ? » (transporter le dioxygène) : « défendre le corps contre les microbes », « arrêter les saignements », « transporter les nutriments », « fabriquer les hormones » conviennent ; « décorer le sang » ou « transporter uniquement de l'eau » ne conviennent pas.
+- Les mauvaises réponses restent fausses sans discussion, y compris pour quelqu'un qui en sait plus que le cours. Si le cours se trompe et que tu gardes sa réponse, la valeur exacte n'est pas parmi les mauvaises. Jamais « toutes les réponses » ni « aucune ».
+- Relis chaque question avant de la rendre : si on trouve la bonne réponse par simple bon sens, change les mauvaises réponses, ou la question.
 - "explanation" : une ou deux phrases qui redonnent l'idée du cours.`,
   flashcard: `Type d'exercice : flashcards. L'élève lit la question, répond dans sa tête, puis regarde la réponse.
 - Couvre tout le cours photographié : une carte par idée, définition, date ou mécanisme. Entre 10 et 40 cartes pour un cours ordinaire, moins s'il est court.
