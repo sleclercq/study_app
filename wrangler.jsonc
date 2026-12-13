@@ -1,16 +1,36 @@
 // Publishes _site/ (built by tools/build_site.py) on Cloudflare, at
-// https://e.lairning.com only. Deployed by the "cloudflare" job of
+// https://e.lairning.com only, with the API that lets the children make quizzes
+// from photos (worker/). Deployed by the "cloudflare" job of
 // .github/workflows/site.yml, never by hand.
 //
 // The access control is NOT here: it is a WAF rule of the lairning.com zone
 // that blocks every request without a client certificate issued by the zone
-// (one certificate per device, see tools/device_cert.sh). The two settings
+// (one certificate per device, see tools/device_cert.py). The two settings
 // below close the technical addresses Cloudflare would otherwise open
 // (*.workers.dev and one URL per version), which that rule does not cover.
+// The API checks the certificate once more (worker/index.js).
+//
+// The Claude API key is a secret of the Worker, never a file of this repository:
+//   npx wrangler secret put ANTHROPIC_API_KEY
 {
   "name": "revisions",
+  "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "./_site" },
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "revisions",
+      // Printed by: npx wrangler d1 create revisions
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true },
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "e.lairning.com", "custom_domain": true }]

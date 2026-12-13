@@ -15,7 +15,7 @@ prénom** : elle s'ouvre alors comme une appli, et marche même sans réseau.
 - iPhone (Safari) : bouton Partager, puis « Sur l'écran d'accueil ».
 - Android (Chrome) : menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».
 
-Les scores et la progression restent **sur l'appareil** : rien n'est envoyé nulle
+Les scores et la progression restent **sur l'appareil** : ils ne sont envoyés nulle
 part, pas de compte. Pour changer de téléphone ou garder une copie : premier écran,
 « Sauvegarde de la progression », Exporter puis Importer sur l'autre appareil.
 
@@ -36,6 +36,7 @@ python3 tools/build_site.py --serve
 puis ouvrir http://localhost:8000. Les tests seuls :
 
 ```bash
+npm ci
 node --test tests/*.test.mjs
 python3 tools/check_qcm.py
 ```
@@ -67,6 +68,58 @@ Ajouter un exercice = déposer un fichier JSON dans `data/<matière>/` et pousse
 Un schéma à légender (`kind: "schema"`) a aussi son image à côté du JSON : voir
 `data/svt/seismes_schema.json`.
 Voir `CLAUDE.md`.
+
+## Les quiz créés par les enfants
+
+Sur https://e.lairning.com seulement (pas sur GitHub Pages), le menu propose « Nouveau
+quiz à partir de photos » : jusqu'à 8 photos du cours, la classe (4e ou 1re), la matière,
+le type (QCM, flashcards, vocabulaire), le chapitre et la partie. Claude écrit les
+questions ; l'enfant ne vérifie que celles où Claude a un doute, puis publie. Le quiz
+apparaît sur tous les appareils, peut recevoir d'autres parties et être supprimé.
+
+- **Les photos ne sont pas gardées** : réduites sur l'appareil (sans date ni lieu),
+  envoyées à l'API de Claude pour cette seule demande, jamais écrites par l'appli.
+  Anthropic applique à ces demandes ses propres règles de conservation.
+- Les questions sont dans une base Cloudflare D1, pas dans ce dépôt, qui est public.
+- 10 créations par jour au plus (`DAILY_LIMIT` dans `worker/index.js`), en plus du
+  plafond de dépense à régler dans la console Claude.
+
+Le code : `worker/` (l'API), `web/create.js` (les écrans), `web/quizzes.js` (les règles
+communes : matières, classes, limites).
+
+Mise en place, une seule fois :
+
+```bash
+npm ci
+npx wrangler login
+npx wrangler d1 create revisions              # recopier database_id dans wrangler.jsonc
+npx wrangler secret put ANTHROPIC_API_KEY     # après le premier déploiement
+```
+
+Le jeton `CLOUDFLARE_API_TOKEN` de GitHub doit aussi avoir le droit « D1 : Edit ».
+
+Retrouver un quiz supprimé par erreur :
+
+```bash
+npx wrangler d1 execute DB --remote --command "SELECT slug, chapter, deleted_at FROM quizzes"
+npx wrangler d1 execute DB --remote --command "UPDATE quizzes SET deleted_at = NULL WHERE slug = '...'"
+```
+
+Essayer en local, sans clé et sans payer, avec un faux Claude. Mettre dans `.dev.vars`
+(ignoré par git) :
+
+```
+LOCAL_DEV=1
+ANTHROPIC_API_KEY=faux
+ANTHROPIC_BASE_URL=http://127.0.0.1:8788
+```
+
+puis, dans deux terminaux, et ouvrir http://localhost:8787 :
+
+```bash
+node tools/fake_claude.mjs
+python3 tools/build_site.py && npx wrangler d1 migrations apply DB --local && npx wrangler dev
+```
 
 ## L'appli Mac d'origine
 

@@ -6,9 +6,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import * as engine from "../web/engine.js";
 
-const DATA = new URL("../data/", import.meta.url).pathname;
+const DATA = fileURLToPath(new URL("../data/", import.meta.url));
 
 /** Every exercise file, with the rule of the build: folders starting with "_" skipped. */
 function loadExercises(dir = DATA) {

@@ -235,6 +235,12 @@ data/_sources/**/*.pdf
 # Site construit par tools/build_site.py (publié par la GitHub Action, pas versionné)
 _site/
 
+# Worker (worker/) : paquets npm, base D1 locale, et .dev.vars qui peut contenir
+# une clé d'API : jamais dans git.
+node_modules/
+.wrangler/
+.dev.vars*
+
 # Certificats client des appareils (tools/device_cert.py) : clés et profils,
 # jamais dans git.
 _certs/

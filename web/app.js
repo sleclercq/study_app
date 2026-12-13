@@ -8,6 +8,7 @@
  *                    +-> mode -+-> quiz (progressive)       -> results
  *                    |         +-> selection (free, as above)
  *                    +-> quiz / accord / schema             -> results
+ *                    +-> create.js (a new quiz from photos) -> menu
  *
  * Which path an exercise takes is decided by its `kind` (KINDS below), read
  * from its JSON file in data/. Nothing about a given exercise is hardcoded here.
@@ -18,14 +19,11 @@
  */
 
 import * as answers from "./answers.js";
+import { deleteQuiz, fetchQuizzes, showCreate } from "./create.js";
 import * as engine from "./engine.js";
+import { CURRENT_LEVELS, mergeCatalog } from "./quizzes.js";
 import * as store from "./store.js";
-
-// School years being revised right now, one per child (the twins in 4e, their
-// sister in 1re). Their exercises open the menu, the year of the last series
-// played first; previous years are grouped underneath as "Révisions". Bump them
-// every September.
-const CURRENT_LEVELS = ["4e", "1re"];
+import { h, show, toast, topBar } from "./ui.js";
 
 const KINDS = {
   // French -> Latin infinitive + conjugated forms, one answer field.
@@ -105,6 +103,7 @@ const RESULT_MESSAGES = [
 // Shared state, the equivalent of app_state in main.py.
 const state = {
   exercises: [],
+  canCreate: false,           // the site has the API of the made quizzes (worker/)
   player: null,
   exercise: null,
   enabledKeys: null,          // Set of word keys, null = every word
@@ -117,32 +116,7 @@ const state = {
   flashMissed: 0,             // flashcards not known in the series just played
 };
 
-const root = document.getElementById("app");
 const finePointer = window.matchMedia("(pointer: fine)").matches;
-
-// ---------------------------------------------------------------------------
-// Small DOM helpers
-// ---------------------------------------------------------------------------
-
-const PROPS = new Set(["checked", "disabled", "value", "hidden", "open", "readOnly", "indeterminate"]);
-
-/** h("button", {class: "btn", onclick: fn}, "Texte") - text is always inserted as text. */
-function h(tag, props, ...children) {
-  const el = document.createElement(tag);
-  for (const [key, value] of Object.entries(props ?? {})) {
-    if (value === null || value === undefined || value === false) continue;
-    if (key === "class") el.className = value;
-    else if (key === "style") for (const [k, v] of Object.entries(value)) el.style.setProperty(k, v);
-    else if (key.startsWith("on") && typeof value === "function") el.addEventListener(key.slice(2), value);
-    else if (PROPS.has(key)) el[key] = value;
-    else el.setAttribute(key, value === true ? "" : String(value));
-  }
-  for (const child of children.flat(Infinity)) {
-    if (child === null || child === undefined || child === false) continue;
-    el.append(child instanceof Node ? child : String(child));
-  }
-  return el;
-}
 
 // Text fields where the child types an answer: no autocorrect, no capital
 // letter added by the phone, no suggestions. 18px avoids the zoom of iOS.
@@ -154,71 +128,6 @@ const ANSWER_FIELD = {
 /** 17.5 -> "17,5", 13.3333 -> "13,33", 20 -> "20". */
 function formatScore(score) {
   return score.toFixed(2).replace(/0+$/, "").replace(/\.$/, "").replace(".", ",");
-}
-
-function toast(message) {
-  document.querySelector(".toast")?.remove();
-  const el = h("div", { class: "toast", role: "status" }, message);
-  document.body.append(el);
-  setTimeout(() => el.classList.add("leaving"), 4000);
-  setTimeout(() => el.remove(), 4500);
-}
-
-// ---------------------------------------------------------------------------
-// Screen switching, and the phone's back gesture
-// ---------------------------------------------------------------------------
-//
-// The back button / swipe of the phone does what the "Retour" of the current
-// screen does, instead of leaving the site. One spare history entry is kept
-// for that ("back trap"); on the first screen there is none, so back leaves.
-
-let screenId = 0;
-let backAction = null;
-let leaveScreen = null;
-let trapArmed = false;
-let ignoreNextPop = false;
-
-function show(node, { back = null, onLeave = null } = {}) {
-  if (leaveScreen) leaveScreen();
-  leaveScreen = onLeave;
-  backAction = back;
-  screenId++;
-  root.replaceChildren(node);
-  window.scrollTo(0, 0);
-  if (back && !trapArmed) {
-    history.pushState({ revisions: true }, "");
-    trapArmed = true;
-  } else if (!back && trapArmed) {
-    // First screen reached through a button: drop the spare entry, so that
-    // the next back gesture leaves the site instead of doing nothing.
-    trapArmed = false;
-    ignoreNextPop = true;
-    history.back();
-  }
-}
-
-window.addEventListener("popstate", () => {
-  trapArmed = false;
-  if (ignoreNextPop) {
-    ignoreNextPop = false;
-    return;
-  }
-  if (!backAction) return;
-  const before = screenId;
-  backAction();
-  if (screenId === before && backAction) {   // stayed (e.g. "keep playing"): re-arm
-    history.pushState({ revisions: true }, "");
-    trapArmed = true;
-  }
-});
-
-function topBar({ title, back, right }) {
-  return h("header", { class: "topbar" },
-    back
-      ? h("button", { class: "icon-btn", type: "button", "aria-label": "Retour", onclick: back }, "←")
-      : h("span", { class: "icon-spacer" }),
-    h("h1", { class: "topbar-title" }, title),
-    right ?? h("span", { class: "icon-spacer" }));
 }
 
 function rulesBox(langs, { title = null } = {}) {
@@ -387,7 +296,10 @@ async function importBackup(event) {
 // Menu
 // ---------------------------------------------------------------------------
 
-/** Menu order: `first` (the year of the last series), the other current years, then the rest. */
+/**
+ * Menu order: `first` (the year of the last series), the other current years,
+ * then the previous ones, grouped underneath as "Révisions".
+ */
 function levelRank(level, first) {
   if (level === first) return -1;
   const current = CURRENT_LEVELS.indexOf(level);
@@ -425,6 +337,9 @@ function showMenu() {
   }
   const lastSlug = doc.sessions.at(-1)?.slug;
   const lastLevel = state.exercises.find((e) => e.slug === lastSlug)?.level;
+  const create = () => showCreate({
+    quizzes: state.exercises.filter((exercise) => exercise.made), level: lastLevel, onBack: showMenu, onPublished: afterPublishing,
+  });
   const first = CURRENT_LEVELS.includes(lastLevel) ? lastLevel : null;
   // "4e" < "5e" < "6e": among previous years, the most recent first.
   const levels = [...byLevel.keys()].sort((a, b) => levelRank(a, first) - levelRank(b, first) || a.localeCompare(b));
@@ -454,8 +369,37 @@ function showMenu() {
     banners(),
     state.exercises.length
       ? [h("p", { class: "lead" }, "Quel exercice ?"), sections]
-      : h("p", { class: "error" }, "Aucun exercice. Vérifie les fichiers data/.")),
+      : h("p", { class: "error" }, "Aucun exercice. Vérifie les fichiers data/."),
+    state.canCreate ? h("button", { class: "btn secondary big create-button", type: "button", onclick: create }, "＋ Nouveau quiz à partir de photos") : null),
   { back: showPlayers });
+}
+
+/** Read the catalog again: a quiz was added or removed. Offline, the menu stays as it was. */
+async function refreshCatalog() {
+  try {
+    await loadCatalog();
+  } catch { /* the next opening will show it */ }
+}
+
+async function afterPublishing(slug) {
+  await refreshCatalog();
+  showMenu();
+  const quiz = state.exercises.find((exercise) => exercise.slug === slug);
+  toast(quiz ? `« ${quiz.name} » est dans le menu.` : "Quiz publié.");
+}
+
+async function removeQuiz(exercise) {
+  if (!window.confirm(`Supprimer « ${exercise.name} » sur tous les appareils de la famille ?`)) return;
+  try {
+    await deleteQuiz(exercise.slug);
+  } catch (error) {
+    toast(error.message);
+    return;
+  }
+  await refreshCatalog();
+  state.exercises = state.exercises.filter(({ slug }) => slug !== exercise.slug);
+  showMenu();
+  toast("Quiz supprimé.");
 }
 
 function openExercise(exercise) {
@@ -698,6 +642,8 @@ function showSelection() {
       h("button", { class: "btn secondary small", type: "button", onclick: () => setAll(false) }, "Tout décocher")),
     themes.length && !openThemes ? h("p", { class: "hint-text" }, "Touche le nom d'une unité pour voir ses mots, la case pour la cocher en entier.") : null,
     h("div", { class: "selection" }, list),
+    exercise.made && state.canCreate
+      ? h("button", { class: "link", type: "button", onclick: () => removeQuiz(exercise) }, "Supprimer ce quiz") : null,
     h("footer", { class: "sticky-footer" }, counter, startButton)),
   { back });
 }
@@ -1709,11 +1655,15 @@ function replay() {
 // Start
 // ---------------------------------------------------------------------------
 
-async function loadExercises() {
-  const response = await fetch("exercises.json", { cache: "no-cache" });
+/** The exercises of data/ and, where the site has its API, the quizzes made by the children. */
+async function loadCatalog() {
+  const [response, quizzes] = await Promise.all([fetch("exercises.json", { cache: "no-cache" }), fetchQuizzes()]);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  // The API answered before and not now: keep the menu rather than hide its quizzes.
+  if (!quizzes && state.canCreate) throw new Error("api");
   const catalog = await response.json();
-  return catalog.exercises.sort((a, b) =>
+  state.canCreate = quizzes !== null;
+  state.exercises = mergeCatalog(catalog.exercises, quizzes ?? []).sort((a, b) =>
     (a.level ?? "").localeCompare(b.level ?? "") || (a.sort_order ?? 100) - (b.sort_order ?? 100) || a.name.localeCompare(b.name));
 }
 
@@ -1722,7 +1672,7 @@ async function start() {
     navigator.serviceWorker.register("sw.js").catch(() => { /* the site works without it */ });
   }
   try {
-    state.exercises = await loadExercises();
+    await loadCatalog();
   } catch {
     show(h("div", { class: "screen" },
       h("p", { class: "error" }, "Impossible de charger les exercices. Vérifie la connexion internet, puis réessaie."),

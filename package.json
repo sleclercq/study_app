@@ -1,0 +1,15 @@
+{
+  "name": "revisions",
+  "private": true,
+  "type": "module",
+  "description": "Worker of the family site (worker/): the API that turns photos into quizzes. The site itself (web/) has no dependency.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

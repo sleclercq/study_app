@@ -11,6 +11,7 @@ const BUILD = "__BUILD__";
 const CACHE = "revisions";
 const CORE = [
   "./", "index.html", "style.css", "app.js", "engine.js", "answers.js", "store.js",
+  "ui.js", "create.js", "quizzes.js", "api/quizzes",
   "exercises.json", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png",
 ];
 
