@@ -26,7 +26,7 @@
       "binding": "DB",
       "database_name": "revisions",
       // Printed by: npx wrangler d1 create revisions
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "3671d009-0eda-42f8-9810-4fc8672303b6",
       "migrations_dir": "migrations"
     }
   ],
