@@ -1387,6 +1387,8 @@ function showQcmQuiz() {
   const [progress, progressFill] = progressLine();
   const heading = h("p", { class: "qcm-heading" });
   const question = h("p", { class: "qcm-question" });
+  const picture = h("img", { alt: "", decoding: "async" });
+  const figure = h("figure", { class: "qcm-figure" }, picture);
   const code = h("pre", { class: "code" });
   const outputLabel = h("p", { class: "code-label" }, "Résultat attendu :");
   const output = h("pre", { class: "code output" });
@@ -1402,6 +1404,13 @@ function showQcmQuiz() {
     progressFill.style.width = `${(100 * index) / questions.length}%`;
     heading.textContent = [QCM_HEADINGS[q.qcm_type], q.theme].filter(Boolean).join(" · ");
     question.replaceChildren(...richText(q.prompt));
+    figure.hidden = !q.image;
+    if (q.image) {
+      picture.src = q.image;
+      picture.alt = q.image_alt || "Schéma de la question";
+    } else {
+      picture.removeAttribute("src");
+    }
     code.replaceChildren(...codeLines(q.code));
     code.hidden = !q.code;
     output.replaceChildren(...codeLines(q.output));
@@ -1479,6 +1488,7 @@ function showQcmQuiz() {
     progress,
     heading,
     question,
+    figure,
     code,
     outputLabel,
     output,

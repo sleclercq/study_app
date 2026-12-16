@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" role="img">
+<title>Circuit : générateur et trois lampes, chacune dans sa branche</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<polyline points="50,30 320,30 320,230 50,230 50,30" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="150,30 150,230" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="235,30 235,230" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="150" cy="30" r="5" fill="#111"/>
+<circle cx="150" cy="230" r="5" fill="#111"/>
+<circle cx="235" cy="30" r="5" fill="#111"/>
+<circle cx="235" cy="230" r="5" fill="#111"/>
+<circle cx="50" cy="130" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="50" y="131" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">G</text>
+<text x="66" y="105" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">+</text>
+<text x="66" y="155" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">−</text>
+<circle cx="150" cy="130" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M138.8,118.8 L161.2,141.2 M138.8,141.2 L161.2,118.8" stroke="#111" stroke-width="2.5"/>
+<text x="174" y="130" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" dominant-baseline="middle" fill="#111">L<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+<circle cx="235" cy="130" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M223.8,118.8 L246.2,141.2 M223.8,141.2 L246.2,118.8" stroke="#111" stroke-width="2.5"/>
+<text x="259" y="130" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" dominant-baseline="middle" fill="#111">L<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+<circle cx="320" cy="130" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M308.8,118.8 L331.2,141.2 M308.8,141.2 L331.2,118.8" stroke="#111" stroke-width="2.5"/>
+<text x="296" y="130" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" dominant-baseline="middle" fill="#111">L<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+</svg>

@@ -1,0 +1,146 @@
+{
+  "_notes": [
+    "=== PHYSIQUE-CHIMIE 4e, INTENSITÉ DU COURANT : LE CIRCUIT À LÉGENDER - GUIDE DE MAINTENANCE ===",
+    "",
+    "Séquence 1 « Intensité du courant électrique » (specs : data/_sources/physiquechimie/",
+    "specs_intensite.md). Un circuit en dérivation qui réunit ce que la fiche d'auto-évaluation",
+    "demande de reconnaître : générateur, fusible et ampèremètre dans la branche principale,",
+    "lampe et moteur en dérivation, nœuds, branches, bornes A et COM de l'ampèremètre.",
+    "",
+    "L'IMAGE intensite_schema.svg est dessinée par data/_sources/physiquechimie/circuits.py",
+    "(fonction schema), sans légende : le script affiche aussi la place des numéros",
+    "(SCHEMA_PINS), recopiée ici en x, y. Changer le dessin = relancer le script et recopier.",
+    "",
+    "Les bornes A et COM ne sont pas écrites : l'enfant les déduit du + du générateur (le",
+    "courant sort par +, passe dans la lampe ou le moteur, revient par la branche du bas vers",
+    "le −, et entre dans l'ampèremètre par A, à droite).",
+    "",
+    "FORMAT (kind schema) : 'image' est relatif à ce fichier. Chaque entrée de 'words'",
+    "est une légende :",
+    "  source     : le numéro affiché sur le schéma (et devant le champ)",
+    "  canonical  : la légende, montrée si l'enfant ne la trouve pas",
+    "  alt_target : les autres formulations acceptées",
+    "  x, y       : où est le numéro, en fraction de la largeur et de la hauteur de l'image",
+    "Toutes les légendes en une fois, 3 essais, un point par légende (1 / 0,5 / 0,25).",
+    "Les accents et l'article ne sont pas obligatoires (règles du français)."
+  ],
+  "slug": "pc_4e_intensite_schema",
+  "name": "Physique-chimie - L'intensité : le circuit",
+  "level": "4e",
+  "kind": "schema",
+  "sort_order": 72,
+  "color": "#b0662a",
+  "button_label": "Physique-chimie - L'intensité : le circuit\n(nommer les dipôles, nœuds, branches, bornes)",
+  "image": "intensite_schema.svg",
+  "image_alt": "Circuit en dérivation : un générateur, un fusible et un ampèremètre dans la branche principale, une lampe et un moteur chacun dans une branche dérivée. Les noms sont remplacés par des numéros.",
+  "schema_prompt": "Écris le nom de chaque numéro du circuit. Pour les bornes de l'ampèremètre, pense au sens du courant.",
+  "words": [
+    {
+      "source": "1",
+      "canonical": "Générateur",
+      "alt_target": [
+        "Le générateur",
+        "Pile",
+        "La pile"
+      ],
+      "x": 0.12,
+      "y": 0.5
+    },
+    {
+      "source": "2",
+      "canonical": "Fusible",
+      "alt_target": [
+        "Le fusible",
+        "Coupe-circuit",
+        "Un coupe-circuit"
+      ],
+      "x": 0.412,
+      "y": 0.067
+    },
+    {
+      "source": "3",
+      "canonical": "Ampèremètre",
+      "alt_target": [
+        "L'ampèremètre",
+        "Multimètre",
+        "Multimètre en mode ampèremètre"
+      ],
+      "x": 0.412,
+      "y": 0.94
+    },
+    {
+      "source": "4",
+      "canonical": "Borne A",
+      "alt_target": [
+        "A",
+        "La borne A",
+        "Borne A de l'ampèremètre"
+      ],
+      "x": 0.463,
+      "y": 0.753
+    },
+    {
+      "source": "5",
+      "canonical": "Borne COM",
+      "alt_target": [
+        "COM",
+        "La borne COM",
+        "Borne COM de l'ampèremètre"
+      ],
+      "x": 0.362,
+      "y": 0.753
+    },
+    {
+      "source": "6",
+      "canonical": "Lampe",
+      "alt_target": [
+        "La lampe",
+        "Ampoule",
+        "L'ampoule"
+      ],
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "source": "7",
+      "canonical": "Moteur",
+      "alt_target": [
+        "Le moteur"
+      ],
+      "x": 0.875,
+      "y": 0.353
+    },
+    {
+      "source": "8",
+      "canonical": "Nœud",
+      "alt_target": [
+        "Noeud",
+        "Un nœud",
+        "Un noeud",
+        "Le nœud",
+        "Le noeud"
+      ],
+      "x": 0.655,
+      "y": 0.093
+    },
+    {
+      "source": "9",
+      "canonical": "Branche principale",
+      "alt_target": [
+        "La branche principale"
+      ],
+      "x": 0.15,
+      "y": 0.267
+    },
+    {
+      "source": "10",
+      "canonical": "Branche dérivée",
+      "alt_target": [
+        "La branche dérivée",
+        "Une branche dérivée"
+      ],
+      "x": 0.945,
+      "y": 0.7
+    }
+  ]
+}

@@ -52,7 +52,8 @@ python3 tools/check_qcm.py
 | 4e | Histoire - Le cours : QCM | 78 questions à 5 réponses sur le chapitre 1, par partie : monarchies, puissances rivales, empires coloniaux, échanges mondiaux, traite et commerce triangulaire |
 | 4e | Latin - Vocabulaire chthonien | l'encadré de la séquence 3 (Catabase), 20 mots dans les deux sens ; le nominatif suffit, l'énoncé complet est montré à la correction |
 | 4e | Physique-chimie - L'intensité : flashcards | 30 cartes sur la séquence 1 : définitions, lois d'unicité et d'additivité, méthode de mesure, surintensité |
-| 4e | Physique-chimie - L'intensité : QCM | questions à 5 réponses par partie de la fiche d'auto-évaluation : mesure et conversions, série, dérivation, surintensité |
+| 4e | Physique-chimie - L'intensité : QCM | 97 questions à 5 réponses par partie de la fiche d'auto-évaluation : mesure et conversions, série, dérivation, surintensité ; 29 sur un circuit dessiné (ampèremètre bien ou mal branché, nœuds, valeurs à trouver, fusible) |
+| 4e | Physique-chimie - L'intensité : le circuit | un circuit en dérivation à légender : dipôles, nœud, branches, bornes A et COM |
 | 4e | SVT - Les séismes : le schéma | le schéma de l'activité 3 sans ses légendes, des numéros à la place : l'enfant écrit les 9 légendes, 3 essais avec indices |
 | 4e | SVT - Les séismes : QCM | 49 questions à 5 réponses sur la correction de l'activité 3 et le bilan : sismographe, sismogrammes, épicentre, foyer, schéma |
 | 1re | NSI - Introduction à Python | QCM à 5 réponses, 309 questions par chapitre : cours, « que donne ce code », « quel code donne ce résultat » |
@@ -68,7 +69,9 @@ python3 tools/check_qcm.py
 
 Ajouter un exercice = déposer un fichier JSON dans `data/<matière>/` et pousser.
 Un schéma à légender (`kind: "schema"`) a aussi son image à côté du JSON : voir
-`data/svt/seismes_schema.json`.
+`data/svt/seismes_schema.json`. Une question de QCM peut avoir une image (`"image"`,
+chemin relatif au JSON) montrée au-dessus des choix : voir les circuits de
+`data/physiquechimie/intensite_qcm.json`.
 Voir `CLAUDE.md`.
 
 ## Les quiz créés par les enfants

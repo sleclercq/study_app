@@ -85,8 +85,8 @@
     },
     {
       "theme": "2. Circuit en série",
-      "source": "Loi d'unicité : écris-la avec I_G, I_L et I_M (générateur, lampe, moteur en série).",
-      "canonical": "I_G = I_L = I_M"
+      "source": "Loi d'unicité : écris-la avec IG, IL et IM (générateur, lampe, moteur en série).",
+      "canonical": "IG = IL = IM"
     },
     {
       "theme": "2. Circuit en série",
@@ -95,8 +95,8 @@
     },
     {
       "theme": "2. Circuit en série",
-      "source": "Exercice 21 : un moteur et une lampe en série, I_G = 437 mA. Quelle intensité traverse le moteur ?",
-      "canonical": "437 mA (0,437 A) : d'après la loi d'unicité de l'intensité dans un circuit en série, I_G = I_L = I_M = 437 mA."
+      "source": "Exercice 21 : un moteur et une lampe en série, IG = 437 mA. Quelle intensité traverse le moteur ?",
+      "canonical": "437 mA (0,437 A) : d'après la loi d'unicité de l'intensité dans un circuit en série, IG = IL = IM = 437 mA."
     },
     {
       "theme": "3. Circuit en dérivation",
@@ -125,8 +125,8 @@
     },
     {
       "theme": "3. Circuit en dérivation",
-      "source": "Loi d'additivité : écris-la avec I_G, I_L et I_M (lampe et moteur en dérivation).",
-      "canonical": "I_G = I_L + I_M"
+      "source": "Loi d'additivité : écris-la avec IG, IL et IM (lampe et moteur en dérivation).",
+      "canonical": "IG = IL + IM"
     },
     {
       "theme": "3. Circuit en dérivation",
@@ -135,8 +135,8 @@
     },
     {
       "theme": "3. Circuit en dérivation",
-      "source": "Exercice 25 : I_L = 110 mA et I_M = 0,32 A, en dérivation. Calcule I_G.",
-      "canonical": "On met tout dans la même unité : 0,32 A = 320 mA. I_G = I_L + I_M = 110 mA + 320 mA = 430 mA, soit 0,43 A."
+      "source": "Exercice 25 : IL = 110 mA et IM = 0,32 A, en dérivation. Calcule IG.",
+      "canonical": "On met tout dans la même unité : 0,32 A = 320 mA. IG = IL + IM = 110 mA + 320 mA = 430 mA, soit 0,43 A."
     },
     {
       "theme": "4. Surintensité",
@@ -156,7 +156,7 @@
     {
       "theme": "4. Surintensité",
       "source": "Quel est le symbole normalisé du fusible ?",
-      "canonical": "Un petit rectangle traversé par le fil, avec son calibre (par exemple 1 A) écrit à côté."
+      "canonical": "Un petit rectangle traversé par le fil, avec son calibre (par exemple 1 A) écrit au-dessus."
     },
     {
       "theme": "4. Surintensité",
@@ -166,7 +166,7 @@
     {
       "theme": "4. Surintensité",
       "source": "Comment choisir le calibre d'un fusible ?",
-      "canonical": "Pas plus grand que l'intensité maximale que supporte l'appareil à protéger (sinon il le laisse détériorer), mais plus grand que l'intensité normale de fonctionnement (sinon il fond tout de suite)."
+      "canonical": "Pas plus grand que l'intensité maximale que supporte l'appareil à protéger (sinon il le laisse détériorer), mais plus grand que l'intensité normale de fonctionnement (sinon il fond tout de suite). (Hors cahier : le cahier montre seulement qu'un fusible de 2,5 A ne protège pas une carte de 1 A.)"
     },
     {
       "theme": "4. Surintensité",

@@ -15,8 +15,9 @@ What it does:
     broken site (the version already online then simply stays);
   - writes _site/exercises.json: every exercise with only the fields the site
     reads (the "_notes", "_carnet"... documentation fields stay in the repo);
-  - copies the images of the "schema" exercises (a diagram to label) into
-    _site/images/, a content hash on their URL;
+  - copies the images of the "schema" exercises (a diagram to label) and of
+    the QCM questions that have one (a circuit) into _site/images/, a content
+    hash on their URL;
   - copies web/ and stamps a build id on the file names, so that a phone never
     mixes the files of two publications.
 
@@ -69,7 +70,8 @@ ACCORD_CASES = {"sans_auxiliaire", "avec_etre", "avoir_cod_apres", "avoir_cod_av
 TRIPLE_LABELS = {"base verbale", "prétérit", "participe passé"}
 QCM_TYPES = {"cours", "resultat", "code"}
 # Fields of a QCM question read by the site, besides source / canonical / theme.
-QCM_FIELDS = ("type", "code", "output", "wrong", "explanation")
+# "image" (relative to the JSON file, like a schema's) is published apart.
+QCM_FIELDS = ("type", "code", "output", "wrong", "explanation", "image_alt")
 
 # How the site reads an accord sentence (web/engine.js, accordTokens and stripPunct).
 TOKEN_STRIP = ".,;:!?\"'»«()"
@@ -125,6 +127,8 @@ def check_exercise(exercise, where: str, path: Path = None) -> list:
             errors.append(f'{at} : il faut les trois formes {", ".join(sorted(TRIPLE_LABELS))}.')
         if kind == "qcm":
             errors.extend(check_qcm_question(word, at))
+            if "image" in word:
+                errors.extend(check_image(word.get("image"), at, path))
         if kind == "flashcard":
             errors.extend(check_flashcard(word, at))
         if kind == "schema":
@@ -141,7 +145,7 @@ def check_exercise(exercise, where: str, path: Path = None) -> list:
 
 def qcm_key(word: dict) -> tuple:
     """What tells two questions apart, like engine.wordKey on the site."""
-    return tuple(str(word.get(key, "")) for key in ("source", "canonical", "code", "output"))
+    return tuple(str(word.get(key, "")) for key in ("source", "canonical", "code", "output", "image"))
 
 
 def check_qcm_question(word: dict, at: str) -> list:
@@ -194,8 +198,24 @@ def check_schema_label(word: dict, at: str) -> list:
 
 
 def schema_image(exercise: dict, path: Path) -> Path:
-    """The image file of a schema exercise: its "image" is relative to the JSON file."""
+    """The image file of a schema exercise or of a QCM question: its "image" is
+    relative to the JSON file."""
     return (path.parent / exercise["image"]).resolve()
+
+
+def check_image(image, where: str, path: Path) -> list:
+    """An "image" names a published picture inside data/, relative to the JSON file."""
+    if not isinstance(image, str) or not image.strip():
+        return [f'{where} : "image" manquant ou vide (chemin relatif au fichier JSON).']
+    if path is None:
+        return []
+    file = (path.parent / image).resolve()
+    if not file.is_relative_to(DATA_DIR) or not file.is_file():
+        return [f"{where} : image « {image} » introuvable dans data/."]
+    if file.suffix.lower() not in IMAGE_SUFFIXES:
+        return [f"{where} : image « {image} » : format non publié "
+                f"(attendu : {', '.join(sorted(IMAGE_SUFFIXES))})."]
+    return []
 
 
 def check_schema(exercise: dict, words: list, where: str, path: Path) -> list:
@@ -204,13 +224,8 @@ def check_schema(exercise: dict, words: list, where: str, path: Path) -> list:
     image = exercise.get("image")
     if not isinstance(image, str) or not image.strip():
         errors.append(f'{where} : "image" manquant (le schéma, chemin relatif au fichier JSON).')
-    elif path is not None:
-        file = schema_image(exercise, path)
-        if not file.is_relative_to(DATA_DIR) or not file.is_file():
-            errors.append(f"{where} : image « {image} » introuvable dans data/.")
-        elif file.suffix.lower() not in IMAGE_SUFFIXES:
-            errors.append(f"{where} : image « {image} » : format non publié "
-                          f"(attendu : {', '.join(sorted(IMAGE_SUFFIXES))}).")
+    else:
+        errors.extend(check_image(image, where, path))
     for key in SCHEMA_META:
         if not isinstance(exercise.get(key, ""), str):
             errors.append(f'{where} : "{key}" doit être un texte.')
@@ -297,6 +312,14 @@ def slim_word(word: dict) -> dict:
     return out
 
 
+def publish_image(file: Path, data_dir: Path, images: dict) -> str:
+    """Files `file` for _site/images/ and returns its URL. The hash changes the
+    URL when the image changes: never an old copy."""
+    published = "images/" + file.relative_to(data_dir.resolve()).as_posix()
+    images[published] = file
+    return f"{published}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:10]}"
+
+
 def load_exercises(data_dir: Path):
     """(exercises for the site, errors, warnings, images to publish).
 
@@ -329,12 +352,12 @@ def load_exercises(data_dir: Path):
         if site_exercise["kind"] == "schema":
             for key, default in SCHEMA_META.items():
                 site_exercise[key] = exercise.get(key) or default
-            file = schema_image(exercise, path)
-            published = "images/" + file.relative_to(data_dir.resolve()).as_posix()
-            images[published] = file
-            # The hash changes the URL when the image changes: never an old copy.
-            site_exercise["image"] = f"{published}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:10]}"
+            site_exercise["image"] = publish_image(schema_image(exercise, path), data_dir, images)
         site_exercise["words"] = [slim_word(word) for word in exercise["words"]]
+        if site_exercise["kind"] == "qcm":
+            for word, site_word in zip(exercise["words"], site_exercise["words"]):
+                if word.get("image"):
+                    site_word["image"] = publish_image(schema_image(word, path), data_dir, images)
         exercises.append(site_exercise)
     return exercises, errors, warnings, images
 

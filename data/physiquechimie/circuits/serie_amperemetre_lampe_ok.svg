@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img">
+<title>Circuit en série : générateur, ampèremètre, lampe, interrupteur ; ampèremètre en série, borne A en haut côté +</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<polyline points="100,40 320,40 320,200 100,200 100,40" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="210" cy="40" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="210" y="41" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">G</text>
+<text x="185" y="26" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">+</text>
+<text x="235" y="26" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">−</text>
+<circle cx="100" cy="85" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="100" y="86" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">A</text>
+<circle cx="100" cy="69" r="3.5" fill="#111"/>
+<circle cx="100" cy="101" r="3.5" fill="#111"/>
+<text x="112" y="62" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" dominant-baseline="middle" fill="#1a4a8a">A</text>
+<text x="112" y="108" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" dominant-baseline="middle" fill="#1a4a8a">COM</text>
+<circle cx="100" cy="150" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M88.8,138.8 L111.2,161.2 M88.8,161.2 L111.2,138.8" stroke="#111" stroke-width="2.5"/>
+<text x="124" y="150" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" dominant-baseline="middle" fill="#111">L</text>
+<rect x="195" y="196" width="30" height="8" fill="#fff"/>
+<line x1="195" y1="200" x2="225" y2="200" stroke="#111" stroke-width="2.5"/>
+<circle cx="195" cy="200" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="225" cy="200" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+</svg>

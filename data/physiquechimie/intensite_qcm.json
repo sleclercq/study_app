@@ -23,6 +23,12 @@
     "  source      : la question",
     "  canonical   : la bonne réponse ; wrong : exactement 4 mauvaises réponses",
     "  explanation : affichée après la réponse",
+    "  image       : (facultatif) un circuit montré au-dessus des choix, chemin relatif à",
+    "                ce fichier ; image_alt : sa description pour un lecteur d'écran",
+    "",
+    "LES CIRCUITS sont dessinés par data/_sources/physiquechimie/circuits.py dans circuits/ :",
+    "modifier le script et le relancer, ne pas retoucher les SVG à la main. La même question",
+    "posée sur deux circuits est deux questions (l'image fait partie de sa clé).",
     "",
     "AJOUTER DES QUESTIONS : les ajouter dans leur partie, lancer",
     "python3 tools/build_site.py (il vérifie les 5 réponses), pousser. Une question",
@@ -375,6 +381,126 @@
       "explanation": "Biographie : « Il invente le galvanomètre ». (La pile : Volta ; le paratonnerre : Franklin.)"
     },
     {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "On veut mesurer l'intensité du courant qui traverse la lampe L. Ce branchement de l'ampèremètre est-il correct ?",
+      "image": "circuits/serie_amperemetre_lampe_ok.svg",
+      "image_alt": "Circuit en série : générateur, ampèremètre, lampe L, interrupteur.",
+      "canonical": "Oui : il est en série et le courant entre par la borne A",
+      "wrong": [
+        "Non : les bornes A et COM sont inversées",
+        "Non : il est en dérivation, il doit être en série",
+        "Non : il doit être juste à côté de la lampe",
+        "Non : il doit être juste après la borne + du générateur"
+      ],
+      "explanation": "Règle du cours : ampèremètre en série, borne A du côté de la borne + du générateur, borne COM du côté de la borne −. Ici le courant part du + (à gauche du générateur), descend et entre dans l'ampèremètre par A : c'est correct."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "On veut mesurer l'intensité du courant qui traverse la lampe L. Ce branchement de l'ampèremètre est-il correct ?",
+      "image": "circuits/serie_amperemetre_loin_ok.svg",
+      "image_alt": "Circuit en série : générateur, lampe L, interrupteur, et l'ampèremètre de l'autre côté de la boucle.",
+      "canonical": "Oui : il est en série et le courant entre par la borne A",
+      "wrong": [
+        "Non : les bornes A et COM sont inversées",
+        "Non : il est en dérivation, il doit être en série",
+        "Non : il doit être juste à côté de la lampe",
+        "Non : il doit être juste après la borne + du générateur"
+      ],
+      "explanation": "Correct : dans un circuit en série, l'intensité est la même en tout point (loi d'unicité), donc l'ampèremètre peut être n'importe où dans la boucle. Le courant remonte à droite et entre par A. Règle du cours : ampèremètre en série, borne A du côté de la borne + du générateur, borne COM du côté de la borne −."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "On veut mesurer l'intensité du courant qui traverse la lampe L. Ce branchement de l'ampèremètre est-il correct ?",
+      "image": "circuits/serie_amperemetre_lampe_inverse.svg",
+      "image_alt": "Circuit en série : générateur, ampèremètre, lampe L, interrupteur.",
+      "canonical": "Non : les bornes A et COM sont inversées",
+      "wrong": [
+        "Oui : il est en série et le courant entre par la borne A",
+        "Non : il est en dérivation, il doit être en série",
+        "Non : il doit être juste à côté de la lampe",
+        "Non : il doit être juste après la borne + du générateur"
+      ],
+      "explanation": "La borne COM est du côté du + : le courant entre par COM. L'ampèremètre afficherait une valeur négative (QCM p. 133, question 9). Règle du cours : ampèremètre en série, borne A du côté de la borne + du générateur, borne COM du côté de la borne −."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "On veut mesurer l'intensité du courant qui traverse la lampe L. Ce branchement de l'ampèremètre est-il correct ?",
+      "image": "circuits/serie_amperemetre_derivation.svg",
+      "image_alt": "Circuit : l'ampèremètre est sur un fil à part, relié de chaque côté de la lampe L.",
+      "canonical": "Non : il est en dérivation, il doit être en série",
+      "wrong": [
+        "Oui : il est en série et le courant entre par la borne A",
+        "Non : les bornes A et COM sont inversées",
+        "Non : il doit être juste à côté de la lampe",
+        "Non : il doit être juste après la borne + du générateur"
+      ],
+      "explanation": "L'ampèremètre est branché aux bornes de la lampe, en dérivation (on voit deux nœuds). Il faut l'insérer EN SÉRIE dans la boucle. Règle du cours : ampèremètre en série, borne A du côté de la borne + du générateur, borne COM du côté de la borne −."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quel dipôle ce symbole normalisé représente-t-il ?",
+      "image": "circuits/symbole_amperemetre.svg",
+      "image_alt": "Un symbole normalisé sur un fil.",
+      "canonical": "Un ampèremètre",
+      "wrong": [
+        "Une lampe",
+        "Un moteur",
+        "Un générateur",
+        "Un fusible"
+      ],
+      "explanation": "Cercle avec A, et ses deux bornes A et COM : l'ampèremètre (symbole du cours)."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quel dipôle ce symbole normalisé représente-t-il ?",
+      "image": "circuits/symbole_lampe.svg",
+      "image_alt": "Un symbole normalisé sur un fil.",
+      "canonical": "Une lampe",
+      "wrong": [
+        "Un moteur",
+        "Un générateur",
+        "Un ampèremètre",
+        "Un fusible"
+      ],
+      "explanation": "Cercle avec une croix : la lampe."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quel dipôle ce symbole normalisé représente-t-il ?",
+      "image": "circuits/symbole_moteur.svg",
+      "image_alt": "Un symbole normalisé sur un fil.",
+      "canonical": "Un moteur",
+      "wrong": [
+        "Une lampe",
+        "Un générateur",
+        "Un ampèremètre",
+        "Un fusible"
+      ],
+      "explanation": "Cercle avec M : le moteur."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quel dipôle ce symbole normalisé représente-t-il ?",
+      "image": "circuits/symbole_generateur.svg",
+      "image_alt": "Un symbole normalisé sur un fil.",
+      "canonical": "Un générateur",
+      "wrong": [
+        "Une lampe",
+        "Un moteur",
+        "Un ampèremètre",
+        "Un fusible"
+      ],
+      "explanation": "Cercle avec G et ses bornes + et − : le générateur (symbole du cahier)."
+    },
+    {
       "theme": "2. Circuit en série",
       "type": "cours",
       "source": "Qu'est-ce qu'un circuit en série ?",
@@ -429,15 +555,15 @@
     {
       "theme": "2. Circuit en série",
       "type": "cours",
-      "source": "Générateur, lampe et moteur en série : quelle relation entre I_G, I_L et I_M ?",
-      "canonical": "I_G = I_L = I_M",
+      "source": "Générateur, lampe et moteur en série : quelle relation entre IG, IL et IM ?",
+      "canonical": "IG = IL = IM",
       "wrong": [
-        "I_G = I_L + I_M",
-        "I_G > I_L > I_M",
-        "I_L = I_G − I_M",
-        "I_G = I_L × I_M"
+        "IG = IL + IM",
+        "IG > IL > IM",
+        "IL = IG − IM",
+        "IG = IL × IM"
       ],
-      "explanation": "Loi d'unicité : en série, la même intensité partout. Exercice 21 : « I_G = I_L = I_M = 437 mA »."
+      "explanation": "Loi d'unicité : en série, la même intensité partout. Exercice 21 : « IG = IL = IM = 437 mA »."
     },
     {
       "theme": "2. Circuit en série",
@@ -455,7 +581,7 @@
     {
       "theme": "2. Circuit en série",
       "type": "cours",
-      "source": "Exercice 21 : lampe et moteur en série, I_G = 437 mA. Quelle intensité traverse le moteur ?",
+      "source": "Exercice 21 : lampe et moteur en série, IG = 437 mA. Quelle intensité traverse le moteur ?",
       "canonical": "437 mA",
       "wrong": [
         "218,5 mA",
@@ -463,7 +589,7 @@
         "0 mA",
         "4,37 A"
       ],
-      "explanation": "« D'après la loi d'unicité de l'intensité dans un circuit en série : I_G = I_L = I_M = 437 mA. »"
+      "explanation": "« D'après la loi d'unicité de l'intensité dans un circuit en série : IG = IL = IM = 437 mA. »"
     },
     {
       "theme": "2. Circuit en série",
@@ -516,6 +642,81 @@
         "En dérivation aux bornes du générateur"
       ],
       "explanation": "TP série : l'ampèremètre placé à trois endroits différents donne la même intensité (loi d'unicité). Il est toujours branché en série."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Comment les dipôles de ce circuit sont-ils branchés ?",
+      "image": "circuits/serie_deux_lampes.svg",
+      "image_alt": "Circuit : générateur, deux lampes et un interrupteur.",
+      "canonical": "En série : une seule boucle",
+      "wrong": [
+        "En dérivation : deux branches dérivées",
+        "En dérivation : trois branches dérivées",
+        "En dérivation : quatre branches dérivées",
+        "En série : deux boucles"
+      ],
+      "explanation": "Les dipôles sont les uns à la suite des autres, sans nœud : une seule boucle, c'est un circuit en série."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Comment les dipôles de ce circuit sont-ils branchés ?",
+      "image": "circuits/serie_lampe_moteur.svg",
+      "image_alt": "Circuit : générateur, lampe, moteur et interrupteur.",
+      "canonical": "En série : une seule boucle",
+      "wrong": [
+        "En dérivation : deux branches dérivées",
+        "En dérivation : trois branches dérivées",
+        "En dérivation : quatre branches dérivées",
+        "En série : deux boucles"
+      ],
+      "explanation": "Pas de nœud, une seule boucle : générateur, lampe, moteur et interrupteur sont en série."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Combien de nœuds ce circuit compte-t-il ?",
+      "image": "circuits/serie_lampe_moteur.svg",
+      "image_alt": "Circuit : générateur, lampe, moteur et interrupteur.",
+      "canonical": "0",
+      "wrong": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "explanation": "Circuit en série : une seule boucle, aucun point où les fils se séparent. Un coin du circuit n'est pas un nœud."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Dans ce circuit, que vaut I₂ ?",
+      "image": "circuits/serie_valeurs.svg",
+      "image_alt": "Circuit en série : générateur, lampe et moteur ; I1 = 0,3 A est indiqué, I2 est demandé.",
+      "canonical": "0,3 A",
+      "wrong": [
+        "0,15 A",
+        "0,6 A",
+        "0 A",
+        "3 A"
+      ],
+      "explanation": "Circuit en série : loi d'unicité, l'intensité est la même en tout point. I₂ = I₁ = 0,3 A."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Dans ce circuit, que vaut I₂, en ampères ?",
+      "image": "circuits/serie_valeurs_conversion.svg",
+      "image_alt": "Circuit en série : générateur et deux lampes ; I1 = 120 mA est indiqué, I2 est demandé en ampères.",
+      "canonical": "0,12 A",
+      "wrong": [
+        "1,2 A",
+        "12 A",
+        "120 A",
+        "0,012 A"
+      ],
+      "explanation": "Loi d'unicité : I₂ = I₁ = 120 mA. En ampères : 120 ÷ 1000 = 0,12 A."
     },
     {
       "theme": "3. Circuit en dérivation",
@@ -598,15 +799,15 @@
     {
       "theme": "3. Circuit en dérivation",
       "type": "cours",
-      "source": "Lampe et moteur en dérivation sur un générateur : quelle relation entre I_G, I_L et I_M ?",
-      "canonical": "I_G = I_L + I_M",
+      "source": "Lampe et moteur en dérivation sur un générateur : quelle relation entre IG, IL et IM ?",
+      "canonical": "IG = IL + IM",
       "wrong": [
-        "I_G = I_L = I_M",
-        "I_L = I_G + I_M",
-        "I_G = I_L − I_M",
-        "I_G = I_L × I_M"
+        "IG = IL = IM",
+        "IL = IG + IM",
+        "IG = IL − IM",
+        "IG = IL × IM"
       ],
-      "explanation": "TP dérivation, question 6 : I_G = I_L + I_M (loi d'additivité)."
+      "explanation": "TP dérivation : IG = IL + IM (loi d'additivité)."
     },
     {
       "theme": "3. Circuit en dérivation",
@@ -632,12 +833,12 @@
         "Égale à 0,25 A",
         "Nulle"
       ],
-      "explanation": "QCM p. 133, question 10 : I_pile = I_L1 + I_L2, donc I_pile > 0,5 A."
+      "explanation": "QCM p. 133, question 10 : I pile = IL1 + IL2, donc I pile > 0,5 A."
     },
     {
       "theme": "3. Circuit en dérivation",
       "type": "cours",
-      "source": "Exercice 25 : en dérivation, I_L = 110 mA et I_M = 0,32 A. Que vaut I_G ?",
+      "source": "Exercice 25 : en dérivation, IL = 110 mA et IM = 0,32 A. Que vaut IG ?",
       "canonical": "430 mA",
       "wrong": [
         "110,32 mA",
@@ -645,12 +846,12 @@
         "210 mA",
         "4,3 A"
       ],
-      "explanation": "Correction : I_G = I_L + I_M = 110 mA + 0,32 A = 110 mA + 320 mA = 430 mA ou 0,43 A. Il faut mettre les deux dans la même unité avant d'additionner."
+      "explanation": "Correction : IG = IL + IM = 110 mA + 0,32 A = 110 mA + 320 mA = 430 mA ou 0,43 A. Il faut mettre les deux dans la même unité avant d'additionner."
     },
     {
       "theme": "3. Circuit en dérivation",
       "type": "cours",
-      "source": "En dérivation, I_G = 0,45 A et I_L = 0,20 A. Que vaut I_M ?",
+      "source": "En dérivation, IG = 0,45 A et IL = 0,20 A. Que vaut IM ?",
       "canonical": "0,25 A",
       "wrong": [
         "0,65 A",
@@ -658,7 +859,7 @@
         "0,20 A",
         "0,025 A"
       ],
-      "explanation": "Loi d'additivité : I_G = I_L + I_M, donc I_M = I_G − I_L = 0,45 − 0,20 = 0,25 A."
+      "explanation": "Loi d'additivité : IG = IL + IM, donc IM = IG − IL = 0,45 − 0,20 = 0,25 A."
     },
     {
       "theme": "3. Circuit en dérivation",
@@ -676,7 +877,7 @@
     {
       "theme": "3. Circuit en dérivation",
       "type": "cours",
-      "source": "Deux lampes identiques en dérivation, I_G = 0,6 A. Quelle intensité traverse chaque lampe ?",
+      "source": "Deux lampes identiques en dérivation, IG = 0,6 A. Quelle intensité traverse chaque lampe ?",
       "canonical": "0,3 A",
       "wrong": [
         "0,6 A",
@@ -684,7 +885,7 @@
         "0,2 A",
         "0 A"
       ],
-      "explanation": "Loi d'additivité : I_G = I_1 + I_2 et les lampes sont identiques, donc 0,6 A ÷ 2 = 0,3 A chacune."
+      "explanation": "Loi d'additivité : IG = I₁ + I₂ et les lampes sont identiques, donc 0,6 A ÷ 2 = 0,3 A chacune."
     },
     {
       "theme": "3. Circuit en dérivation",
@@ -697,7 +898,7 @@
         "Ni en série ni en dérivation",
         "En série avec le disjoncteur seulement"
       ],
-      "explanation": "TP dérivation : « Une multiprise permet de brancher plusieurs appareils en dérivation. »"
+      "explanation": "TP dérivation : une multiprise permet de brancher plusieurs appareils en dérivation."
     },
     {
       "theme": "3. Circuit en dérivation",
@@ -728,15 +929,210 @@
     {
       "theme": "3. Circuit en dérivation",
       "type": "cours",
-      "source": "TP : I_G = 0,32 A, I_L = 0,16 A, I_M = 0,17 A. Ces mesures vérifient-elles la loi d'additivité ?",
+      "source": "TP : IG = 0,32 A, IL = 0,16 A, IM = 0,17 A. Ces mesures vérifient-elles la loi d'additivité ?",
       "canonical": "Oui : 0,16 + 0,17 = 0,33 A, presque 0,32 A",
       "wrong": [
-        "Non : I_G devrait être égale à I_L",
+        "Non : IG devrait être égale à IL",
         "Non : il faudrait 0,32 = 0,16 × 0,17",
         "Oui : les trois valeurs sont égales",
-        "Non : I_M devrait être plus petite que I_L"
+        "Non : IM devrait être plus petite que IL"
       ],
-      "explanation": "Loi d'additivité I_G = I_L + I_M : 0,16 + 0,17 = 0,33 A, et 0,32 A est mesuré. La petite différence vient de la mesure."
+      "explanation": "Loi d'additivité IG = IL + IM : 0,16 + 0,17 = 0,33 A, et 0,32 A est mesuré. La petite différence vient de la mesure."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "On veut mesurer l'intensité IM qui traverse le moteur. Ce branchement de l'ampèremètre est-il correct ?",
+      "image": "circuits/derivation_amperemetre_moteur.svg",
+      "image_alt": "Circuit en dérivation : générateur, lampe L dans une branche, moteur M dans l'autre, et un ampèremètre.",
+      "canonical": "Oui : il est en série dans la branche du moteur, le courant entre par A",
+      "wrong": [
+        "Non : il mesure l'intensité qui traverse la lampe",
+        "Non : il mesure l'intensité de la branche principale",
+        "Non : les bornes A et COM sont inversées",
+        "Non : il doit être branché en dérivation aux bornes du moteur"
+      ],
+      "explanation": "Correct : pour mesurer IM, l'ampèremètre est en série dans la branche dérivée du moteur ; le courant descend dans cette branche et entre par A."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "On veut mesurer l'intensité IM qui traverse le moteur. Ce branchement de l'ampèremètre est-il correct ?",
+      "image": "circuits/derivation_amperemetre_lampe.svg",
+      "image_alt": "Circuit en dérivation : générateur, lampe L dans une branche, moteur M dans l'autre, et un ampèremètre.",
+      "canonical": "Non : il mesure l'intensité qui traverse la lampe",
+      "wrong": [
+        "Oui : il est en série dans la branche du moteur, le courant entre par A",
+        "Non : il mesure l'intensité de la branche principale",
+        "Non : les bornes A et COM sont inversées",
+        "Non : il doit être branché en dérivation aux bornes du moteur"
+      ],
+      "explanation": "L'ampèremètre est dans la branche de la lampe : il mesure IL. Pour IM, il faut le mettre en série dans la branche du moteur."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "On veut mesurer l'intensité IM qui traverse le moteur. Ce branchement de l'ampèremètre est-il correct ?",
+      "image": "circuits/derivation_amperemetre_principale.svg",
+      "image_alt": "Circuit en dérivation : générateur, lampe L dans une branche, moteur M dans l'autre, et un ampèremètre.",
+      "canonical": "Non : il mesure l'intensité de la branche principale",
+      "wrong": [
+        "Oui : il est en série dans la branche du moteur, le courant entre par A",
+        "Non : il mesure l'intensité qui traverse la lampe",
+        "Non : les bornes A et COM sont inversées",
+        "Non : il doit être branché en dérivation aux bornes du moteur"
+      ],
+      "explanation": "L'ampèremètre est entre le générateur et le premier nœud : il est dans la branche principale et mesure IG = IL + IM."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "On veut mesurer l'intensité IM qui traverse le moteur. Ce branchement de l'ampèremètre est-il correct ?",
+      "image": "circuits/derivation_amperemetre_moteur_inverse.svg",
+      "image_alt": "Circuit en dérivation : générateur, lampe L dans une branche, moteur M dans l'autre, et un ampèremètre.",
+      "canonical": "Non : les bornes A et COM sont inversées",
+      "wrong": [
+        "Oui : il est en série dans la branche du moteur, le courant entre par A",
+        "Non : il mesure l'intensité qui traverse la lampe",
+        "Non : il mesure l'intensité de la branche principale",
+        "Non : il doit être branché en dérivation aux bornes du moteur"
+      ],
+      "explanation": "Il est bien dans la branche du moteur, mais le courant (qui descend dans la branche) entre par COM : la valeur affichée serait négative. La borne A doit être du côté du +."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Dans ce circuit en dérivation, quelle intensité l'ampèremètre mesure-t-il ?",
+      "image": "circuits/derivation_amperemetre_principale.svg",
+      "image_alt": "Circuit en dérivation avec un ampèremètre.",
+      "canonical": "IG, l'intensité dans la branche principale",
+      "wrong": [
+        "IL, l'intensité qui traverse la lampe",
+        "IM, l'intensité qui traverse le moteur",
+        "La tension aux bornes de la lampe",
+        "Rien : on ne peut pas mesurer d'intensité dans un circuit en dérivation"
+      ],
+      "explanation": "L'ampèremètre est avant le premier nœud, du côté du générateur : il est dans la branche principale et mesure IG."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Dans ce circuit en dérivation, quelle intensité l'ampèremètre mesure-t-il ?",
+      "image": "circuits/derivation_amperemetre_lampe.svg",
+      "image_alt": "Circuit en dérivation avec un ampèremètre.",
+      "canonical": "IL, l'intensité qui traverse la lampe",
+      "wrong": [
+        "IG, l'intensité dans la branche principale",
+        "IM, l'intensité qui traverse le moteur",
+        "La tension aux bornes de la lampe",
+        "Rien : on ne peut pas mesurer d'intensité dans un circuit en dérivation"
+      ],
+      "explanation": "L'ampèremètre est en série avec la lampe, dans sa branche dérivée : il mesure IL."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Dans ce circuit en dérivation, quelle intensité l'ampèremètre mesure-t-il ?",
+      "image": "circuits/derivation_amperemetre_moteur.svg",
+      "image_alt": "Circuit en dérivation avec un ampèremètre.",
+      "canonical": "IM, l'intensité qui traverse le moteur",
+      "wrong": [
+        "IG, l'intensité dans la branche principale",
+        "IL, l'intensité qui traverse la lampe",
+        "La tension aux bornes de la lampe",
+        "Rien : on ne peut pas mesurer d'intensité dans un circuit en dérivation"
+      ],
+      "explanation": "L'ampèremètre est en série avec le moteur, dans sa branche dérivée : il mesure IM."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Comment les dipôles de ce circuit sont-ils branchés ?",
+      "image": "circuits/derivation.svg",
+      "image_alt": "Circuit : générateur, lampe et moteur.",
+      "canonical": "En dérivation : deux branches dérivées",
+      "wrong": [
+        "En série : une seule boucle",
+        "En dérivation : trois branches dérivées",
+        "En dérivation : quatre branches dérivées",
+        "En série : deux boucles"
+      ],
+      "explanation": "Deux nœuds : la branche principale (avec le générateur) et deux branches dérivées, une pour la lampe, une pour le moteur."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Comment les dipôles de ce circuit sont-ils branchés ?",
+      "image": "circuits/derivation_trois_lampes.svg",
+      "image_alt": "Circuit : générateur et trois lampes.",
+      "canonical": "En dérivation : trois branches dérivées",
+      "wrong": [
+        "En série : une seule boucle",
+        "En dérivation : deux branches dérivées",
+        "En dérivation : quatre branches dérivées",
+        "En série : deux boucles"
+      ],
+      "explanation": "Chaque lampe est dans sa propre branche, reliée aux autres par des nœuds : trois branches dérivées, plus la branche principale du générateur."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Combien de nœuds ce circuit compte-t-il ?",
+      "image": "circuits/derivation.svg",
+      "image_alt": "Circuit : générateur, lampe et moteur.",
+      "canonical": "2",
+      "wrong": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "explanation": "Un nœud en haut, où le courant se sépare entre la lampe et le moteur, et un en bas, où il se rejoint. Un coin n'est pas un nœud : il n'y relie que deux fils."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Combien de nœuds ce circuit compte-t-il ?",
+      "image": "circuits/derivation_trois_lampes.svg",
+      "image_alt": "Circuit : générateur et trois lampes.",
+      "canonical": "4",
+      "wrong": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "explanation": "Deux nœuds en haut et deux en bas (les points noirs). Le coin à droite n'est pas un nœud : il n'y relie que deux fils."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Dans ce circuit, que vaut IM ?",
+      "image": "circuits/derivation_valeurs.svg",
+      "image_alt": "Circuit en dérivation : IG = 380 mA, IL = 0,15 A, IM est demandé.",
+      "canonical": "230 mA",
+      "wrong": [
+        "530 mA",
+        "379,85 mA",
+        "0,15 A",
+        "380 mA"
+      ],
+      "explanation": "Loi d'additivité : IG = IL + IM, donc IM = IG − IL. Même unité d'abord : 0,15 A = 150 mA. IM = 380 − 150 = 230 mA."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Que peut-on dire de l'intensité I pile qui traverse la pile ?",
+      "image": "circuits/derivation_qcm10.svg",
+      "image_alt": "Pile, lampes L1 et L2 en dérivation ; 0,5 A traverse L1.",
+      "canonical": "Elle est plus grande que 0,5 A",
+      "wrong": [
+        "Elle est égale à 0,5 A",
+        "Elle est plus petite que 0,5 A",
+        "Elle est égale à 0,25 A",
+        "Elle est nulle"
+      ],
+      "explanation": "QCM p. 133, question 10 : la pile est dans la branche principale, I pile = IL1 + IL2, donc plus que 0,5 A."
     },
     {
       "theme": "4. Surintensité",
@@ -801,7 +1197,7 @@
         "Un cercle avec la lettre M",
         "Deux traits parallèles de longueurs différentes"
       ],
-      "explanation": "Cours : symbole normalisé du fusible, un rectangle sur le fil, calibre écrit à côté. (Cercle A : ampèremètre ; croix : lampe ; M : moteur ; deux traits : pile.)"
+      "explanation": "Cours : symbole normalisé du fusible, un rectangle sur le fil, calibre écrit au-dessus. (Cercle A : ampèremètre ; croix : lampe ; M : moteur ; deux traits : pile.)"
     },
     {
       "theme": "4. Surintensité",
@@ -853,7 +1249,7 @@
         "5 A",
         "16 A"
       ],
-      "explanation": "Pas plus que 1 A (le maximum supporté, c'est le fusible du cahier), mais plus que 0,6 A : un fusible de 0,5 A fondrait en fonctionnement normal."
+      "explanation": "Pas plus de 1 A, le maximum de la carte (c'est le fusible du cahier). Et plus de 0,6 A, sinon il fond en fonctionnement normal : un fusible de 0,5 A ne marche pas (hors cahier)."
     },
     {
       "theme": "4. Surintensité",
@@ -905,7 +1301,7 @@
         "Chaque appareil prend moins de 16 A : pas de danger",
         "0,5 A, le courant se partage : pas de danger"
       ],
-      "explanation": "Loi d'additivité : 8 + 9 + 0,5 = 17,5 A > 16 A. C'est une surintensité : le disjoncteur doit couper. (Hors cahier.)"
+      "explanation": "Loi d'additivité : 8 + 9 + 0,5 = 17,5 A > 16 A. C'est une surintensité : le fil de la multiprise chauffe, risque d'incendie (le disjoncteur de la maison peut couper). (Hors cahier.)"
     },
     {
       "theme": "4. Surintensité",
@@ -919,6 +1315,51 @@
         "Le courant change de sens"
       ],
       "explanation": "Activité p. 129 : une intensité trop importante détériore la carte mère. Un fil traversé par une trop forte intensité chauffe : risque d'incendie (hors cahier)."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "La carte mère supporte au maximum 1 A. Le fusible de ce circuit la protège-t-il ?",
+      "image": "circuits/fusible_1A.svg",
+      "image_alt": "Circuit en série : générateur, fusible, carte mère.",
+      "canonical": "Oui : il fond dès que l'intensité dépasse 1 A",
+      "wrong": [
+        "Non : un courant entre 1 A et 2,5 A passerait et détériorerait la carte",
+        "Non : un fusible doit être branché en dérivation",
+        "Oui : un fusible protège toujours, quel que soit son calibre",
+        "Non : le fusible devrait être juste à côté de la carte mère"
+      ],
+      "explanation": "Fusible de 1 A : il fond et ouvre le circuit dès que l'intensité dépasse 1 A, le maximum de la carte. En série, sa place dans la boucle ne change rien (loi d'unicité)."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "La carte mère supporte au maximum 1 A. Le fusible de ce circuit la protège-t-il ?",
+      "image": "circuits/fusible_2_5A.svg",
+      "image_alt": "Circuit en série : générateur, fusible, carte mère.",
+      "canonical": "Non : un courant entre 1 A et 2,5 A passerait et détériorerait la carte",
+      "wrong": [
+        "Oui : il fond dès que l'intensité dépasse 1 A",
+        "Non : un fusible doit être branché en dérivation",
+        "Oui : un fusible protège toujours, quel que soit son calibre",
+        "Non : le fusible devrait être juste à côté de la carte mère"
+      ],
+      "explanation": "Correction : « un courant d'intensité comprise entre 1 et 2,5 A ne va pas être arrêté par le fusible et va détériorer la carte mère ». Il faut un fusible de 1 A."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Quel dipôle ce symbole normalisé représente-t-il ?",
+      "image": "circuits/symbole_fusible.svg",
+      "image_alt": "Un symbole normalisé sur un fil.",
+      "canonical": "Un fusible",
+      "wrong": [
+        "Une lampe",
+        "Un moteur",
+        "Un générateur",
+        "Un ampèremètre"
+      ],
+      "explanation": "Rectangle sur le fil avec son calibre (ici 2 A) : le fusible, un coupe-circuit (symbole du cours)."
     }
   ]
 }

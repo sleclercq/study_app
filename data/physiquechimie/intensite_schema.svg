@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img">
+<title>Circuit en dérivation à légender</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<polyline points="90,50 350,50 350,250 90,250 90,50" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="240,50 240,250" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="240" cy="50" r="5" fill="#111"/>
+<circle cx="240" cy="250" r="5" fill="#111"/>
+<circle cx="90" cy="150" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="90" y="151" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">G</text>
+<text x="106" y="125" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">+</text>
+<text x="106" y="175" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">−</text>
+<rect x="148.0" y="43.0" width="34" height="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
+<line x1="148.0" y1="50" x2="182.0" y2="50" stroke="#111" stroke-width="2"/>
+<circle cx="165" cy="250" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="165" y="251" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">A</text>
+<circle cx="149" cy="250" r="3.5" fill="#111"/>
+<circle cx="181" cy="250" r="3.5" fill="#111"/>
+<circle cx="240" cy="150" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M228.8,138.8 L251.2,161.2 M228.8,161.2 L251.2,138.8" stroke="#111" stroke-width="2.5"/>
+<circle cx="350" cy="150" r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="350" y="151" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#111">M</text>
+</svg>

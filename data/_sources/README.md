@@ -47,6 +47,7 @@ physiquechimie/4e/IMG_6418..6424     physique-chimie 4e, séquence 1 « Intensit
                                        TP série et dérivation, surintensité, fiche d'auto-évaluation, QCM p. 133, exercices
                                        = physiquechimie/intensite_*.json
 physiquechimie/specs_intensite.md      les corrections transcrites, l'erreur du cahier (ex. 14), le « hors cahier »
+physiquechimie/circuits.py             dessine les circuits en SVG -> physiquechimie/circuits/ et intensite_schema.svg
 ```
 
 Convention : un dossier par matière ; pour les carnets, un dossier daté par

@@ -24,12 +24,17 @@ export const DIRECTION_MIXED = "mixed";       // both, shuffled together
 /**
  * Stable identity of a word, used by the word selection and the progress.
  * A QCM question also carries its code: two "Que va afficher ce code ?" with
- * the same answer are two questions. No other kind has a `code` or an
- * `output`, so their keys are unchanged.
+ * the same answer are two questions. Likewise its picture: "Ce circuit est-il
+ * en série ?" asked on two circuits is two questions. The picture counts
+ * without the "?v=..." the build adds, so redrawing it keeps the history. No
+ * other kind has a `code`, an `output` or an `image` per word, so their keys
+ * are unchanged.
  */
 export function wordKey(word) {
-  const key = `${word.source}\u001f${word.canonical}`;
-  return word.code || word.output ? `${key}\u001f${word.code ?? ""}\u001f${word.output ?? ""}` : key;
+  let key = `${word.source}\u001f${word.canonical}`;
+  if (word.code || word.output) key += `\u001f${word.code ?? ""}\u001f${word.output ?? ""}`;
+  if (word.image) key += `\u001f${word.image.split("?")[0]}`;
+  return key;
 }
 
 /** Fisher-Yates, in place. `rng` is injectable for the tests. */
@@ -185,8 +190,9 @@ export function buildAccordQuestions(exercise) {
 // QCM: one right answer (`canonical`) and four wrong ones (`wrong`)
 // ---------------------------------------------------------------------------
 //
-//   A question is {theme, type, source, code, output, canonical, wrong,
-//   explanation}: `type` is "cours" (a question on the lesson), "resultat"
+//   A question is {theme, type, source, code, output, image, image_alt,
+//   canonical, wrong, explanation}: `image` is a picture shown above the
+//   choices (a circuit), published by tools/build_site.py. `type` is "cours" (a question on the lesson), "resultat"
 //   (what does this code give) or "code" (which code gives this result), and
 //   decides how the screen shows it. The five choices are shuffled at every draw.
 //
@@ -209,6 +215,8 @@ function qcmQuestion(word, rng) {
     prompt: word.source,
     code: word.code ?? "",
     output: word.output ?? "",
+    image: word.image ?? "",
+    image_alt: word.image_alt ?? "",
     answer: word.canonical,
     choices,
     explanation: word.explanation ?? "",

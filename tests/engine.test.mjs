@@ -293,6 +293,20 @@ test("qcm: every question has its own key (same wording, different code)", () =>
   assert.equal(engine.wordKey({ source: "le père", canonical: "der Vater" }), "le père\u001fder Vater");
 });
 
+test("qcm with a picture: shown with the question, part of its key, hash of the build left out", () => {
+  const word = { source: "Ce circuit est…", canonical: "En série", wrong: ["a", "b", "c", "d"], image: "circuits/a.svg", image_alt: "Un circuit" };
+  const [q] = engine.buildQcmQuestions({ kind: "qcm", words: [word] }, null, {}, { size: 1 });
+  assert.equal(q.image, "circuits/a.svg");
+  assert.equal(q.image_alt, "Un circuit");
+  const other = { ...word, image: "circuits/b.svg" };
+  assert.notEqual(engine.wordKey(word), engine.wordKey(other));
+  assert.equal(engine.wordKey({ ...word, image: "circuits/a.svg?v=0123456789" }), engine.wordKey(word));
+  // Without a picture, nothing changes: the history of the other QCM is kept.
+  const [plain] = engine.buildQcmQuestions({ kind: "qcm", words: [{ ...word, image: undefined }] }, null, {}, { size: 1 });
+  assert.equal(plain.image, "");
+  assert.equal(engine.wordKey({ source: "s", canonical: "c", code: "x" }), "s\u001fc\u001fx\u001f");
+});
+
 test("qcm draw: missed questions first (half a series at most), then unseen, then the least asked", () => {
   const words = Array.from({ length: 40 }, (_, i) => ({ source: `q${i}`, canonical: "a", wrong: ["b", "c", "d", "e"], code: `print(${i})` }));
   const exercise = { kind: "qcm", words };
