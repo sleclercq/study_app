@@ -1,0 +1,924 @@
+{
+  "_notes": [
+    "=== PHYSIQUE-CHIMIE 4e, INTENSITÉ DU COURANT : QCM - GUIDE DE MAINTENANCE ===",
+    "",
+    "Séquence 1 « Intensité du courant électrique », cahier photographié le 16/12/2026",
+    "(data/_sources/physiquechimie/4e/IMG_6418 à IMG_6424) : cours, TP série, TP dérivation,",
+    "surintensité, QCM p. 133 et exercices 14, 17, 21, 25. Transcription, erreurs du cahier",
+    "et décisions : data/_sources/physiquechimie/specs_intensite.md.",
+    "Les flashcards sont dans intensite_flashcards.json, le circuit à légender dans",
+    "intensite_schema.json.",
+    "",
+    "LE GUIDE EST LA FICHE D'AUTO-ÉVALUATION DE LA SÉQUENCE : un thème par partie. Les",
+    "parties cochées B ou C (série, dérivation, surintensité) ont le plus de questions.",
+    "",
+    "LES RÉPONSES SONT CELLES DES CORRECTIONS (rouge, vert), pas les réponses de l'élève",
+    "(bleu). Les erreurs de l'élève servent de mauvaises réponses (« plus élevée près du",
+    "générateur »). Erreur du cahier, ne pas la recopier : ex. 14, 55,1 mA = 0,0551 A (le",
+    "cahier dit 0,0511 A). Les questions « hors cahier » le disent dans leur explication.",
+    "",
+    "FORMAT (kind qcm) : chaque entrée de 'words' est une question.",
+    "  theme       : la partie de la fiche d'auto-évaluation",
+    "  type        : toujours « cours »",
+    "  source      : la question",
+    "  canonical   : la bonne réponse ; wrong : exactement 4 mauvaises réponses",
+    "  explanation : affichée après la réponse",
+    "",
+    "AJOUTER DES QUESTIONS : les ajouter dans leur partie, lancer",
+    "python3 tools/build_site.py (il vérifie les 5 réponses), pousser. Une question",
+    "corrigée est une nouvelle question : sa progression repart de zéro."
+  ],
+  "slug": "pc_4e_intensite_qcm",
+  "name": "Physique-chimie - L'intensité : QCM",
+  "level": "4e",
+  "kind": "qcm",
+  "sort_order": 71,
+  "color": "#b0662a",
+  "button_label": "Physique-chimie - L'intensité : QCM\n(cours, TP, exercices, 5 réponses par question)",
+  "words": [
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Que représente l'intensité du courant électrique ?",
+      "canonical": "La quantité et la vitesse du courant qui circule en un point du circuit en une seconde",
+      "wrong": [
+        "L'énergie stockée dans le générateur",
+        "La quantité de courant consommée par la lampe en une heure",
+        "La distance parcourue par le courant dans le circuit en une seconde",
+        "La force qui fait tourner le moteur"
+      ],
+      "explanation": "Cours : « L'intensité correspond à la quantité et la vitesse du courant électrique qui circule en un point donné du circuit en une seconde. »"
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quelle est l'unité de l'intensité du courant ?",
+      "canonical": "L'ampère",
+      "wrong": [
+        "Le volt",
+        "Le watt",
+        "L'ohm",
+        "Le newton"
+      ],
+      "explanation": "QCM p. 133, question 2 : l'unité de l'intensité est l'ampère."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quel est le symbole de l'unité de l'intensité ?",
+      "canonical": "A",
+      "wrong": [
+        "I",
+        "V",
+        "W",
+        "Am"
+      ],
+      "explanation": "QCM p. 133, question 3 : l'ampère a pour symbole A. Attention : I est le symbole de la grandeur, pas de l'unité."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quel est le symbole de la GRANDEUR intensité (celui qu'on écrit dans I = 0,17 A) ?",
+      "canonical": "I",
+      "wrong": [
+        "A",
+        "U",
+        "R",
+        "P"
+      ],
+      "explanation": "Cours : « Symbole de la grandeur : I ». A est le symbole de l'unité (l'ampère)."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Avec quel appareil mesure-t-on l'intensité d'un courant ?",
+      "canonical": "Un multimètre en mode ampèremètre",
+      "wrong": [
+        "Un multimètre en mode voltmètre",
+        "Un multimètre en mode ohmmètre",
+        "Un wattmètre",
+        "Un compteur électrique"
+      ],
+      "explanation": "Cours : « Pour mesurer l'intensité du courant dans un circuit on branche en série un multimètre en mode ampèremètre. »"
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Comment branche-t-on un ampèremètre dans un circuit ?",
+      "canonical": "En série, dans la boucle",
+      "wrong": [
+        "En dérivation, aux bornes de la lampe",
+        "En dérivation, aux bornes du générateur",
+        "À la place du générateur",
+        "Peu importe, il suffit qu'il touche un fil"
+      ],
+      "explanation": "Cours : on branche EN SÉRIE un multimètre en mode ampèremètre."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "La borne A de l'ampèremètre doit être reliée du côté de…",
+      "canonical": "La borne + du générateur",
+      "wrong": [
+        "La borne − du générateur",
+        "La borne COM du générateur",
+        "La lampe uniquement",
+        "N'importe quelle borne"
+      ],
+      "explanation": "Cours : « Sa borne A doit être reliée à la borne positive du générateur et sa borne COM à la borne négative du générateur. »"
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "La borne COM de l'ampèremètre doit être reliée du côté de…",
+      "canonical": "La borne − du générateur",
+      "wrong": [
+        "La borne + du générateur",
+        "La borne A du générateur",
+        "L'interrupteur uniquement",
+        "N'importe quelle borne"
+      ],
+      "explanation": "Cours : « … et sa borne COM à la borne négative du générateur. »"
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Pour mesurer une intensité, quelles bornes du multimètre utilise-t-on ?",
+      "canonical": "A et COM",
+      "wrong": [
+        "V et COM",
+        "A et V",
+        "Ω et COM",
+        "+ et −"
+      ],
+      "explanation": "QCM p. 133, question 5 : on utilise les bornes A et COM."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "L'ampèremètre affiche une valeur négative. Pourquoi ?",
+      "canonical": "Les bornes A et COM sont inversées",
+      "wrong": [
+        "Le calibre est trop grand",
+        "L'ampèremètre est branché en dérivation",
+        "La pile est usée",
+        "L'intensité est trop forte"
+      ],
+      "explanation": "QCM p. 133, question 9 : une valeur négative veut dire que les bornes A et COM sont inversées."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quel calibre faut-il choisir en premier ?",
+      "canonical": "Le calibre le plus grand, pour avoir une approximation de l'intensité",
+      "wrong": [
+        "Le calibre le plus petit, pour avoir tout de suite une valeur précise",
+        "Le calibre du milieu",
+        "N'importe lequel, on corrigera après",
+        "Toujours le calibre 200 mA"
+      ],
+      "explanation": "Cours : « on doit tout d'abord sélectionner le calibre le plus grand pour avoir une approximation de l'intensité. »"
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Après une première mesure avec le plus grand calibre, quel calibre choisir ?",
+      "canonical": "Le calibre directement supérieur à la valeur affichée",
+      "wrong": [
+        "Le calibre directement inférieur à la valeur affichée",
+        "Le plus petit calibre de l'appareil",
+        "On garde le plus grand calibre",
+        "Un calibre au hasard plus petit"
+      ],
+      "explanation": "Cours : « en se basant sur la valeur affichée on choisit le calibre directement supérieur afin d'obtenir la valeur la plus précise. »"
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Si je choisis un calibre trop grand…",
+      "canonical": "La mesure sera imprécise",
+      "wrong": [
+        "L'ampèremètre va griller",
+        "La valeur affichée sera négative",
+        "Le courant s'arrêtera",
+        "L'intensité du circuit augmentera"
+      ],
+      "explanation": "QCM p. 133, question 11 : avec un calibre trop grand, la mesure du courant est imprécise."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Le TP donne environ 0,17 A. Calibres possibles : 2 mA, 20 mA, 200 mA, 2 A, 10 A. Lequel donne la mesure la plus précise ?",
+      "canonical": "200 mA",
+      "wrong": [
+        "20 mA",
+        "2 A",
+        "10 A",
+        "2 mA"
+      ],
+      "explanation": "0,17 A = 170 mA. Le calibre directement supérieur à 170 mA est 200 mA (TP, question 4 : « le calibre 200 »). 20 mA et 2 mA sont trop petits."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Lequel de ces symboles est un sous-multiple de l'ampère ?",
+      "canonical": "mA",
+      "wrong": [
+        "kA",
+        "hA",
+        "daA",
+        "A"
+      ],
+      "explanation": "Tableau du cours : kA, hA, daA sont des multiples ; dA, cA, mA des sous-multiples."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "1 A = ?",
+      "canonical": "1000 mA",
+      "wrong": [
+        "100 mA",
+        "10 mA",
+        "0,001 mA",
+        "1 000 000 mA"
+      ],
+      "explanation": "Exercice 17 : 1 A = 1000 mA."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "0,8 A = ?",
+      "canonical": "800 mA",
+      "wrong": [
+        "80 mA",
+        "8 mA",
+        "8000 mA",
+        "0,0008 mA"
+      ],
+      "explanation": "Exercice 17 : 0,8 A = 800 mA. Tableau : 1 A = 1000 mA. Des A vers les mA on multiplie par 1000 (virgule de 3 rangs vers la droite), des mA vers les A on divise par 1000."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "0,063 A = ?",
+      "canonical": "63 mA",
+      "wrong": [
+        "630 mA",
+        "6,3 mA",
+        "6300 mA",
+        "0,063 mA"
+      ],
+      "explanation": "Exercice 17 : 0,063 A = 63 mA. Tableau : 1 A = 1000 mA. Des A vers les mA on multiplie par 1000 (virgule de 3 rangs vers la droite), des mA vers les A on divise par 1000."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "5000 mA = ?",
+      "canonical": "5 A",
+      "wrong": [
+        "50 A",
+        "500 A",
+        "0,5 A",
+        "5 000 000 A"
+      ],
+      "explanation": "Exercice 17 : 5000 mA = 5 A. Tableau : 1 A = 1000 mA. Des A vers les mA on multiplie par 1000 (virgule de 3 rangs vers la droite), des mA vers les A on divise par 1000."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "324 mA = ?",
+      "canonical": "0,324 A",
+      "wrong": [
+        "3,24 A",
+        "32,4 A",
+        "0,0324 A",
+        "324 000 A"
+      ],
+      "explanation": "Exercice 17 : 324 mA = 0,324 A. Tableau : 1 A = 1000 mA. Des A vers les mA on multiplie par 1000 (virgule de 3 rangs vers la droite), des mA vers les A on divise par 1000."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "12 mA = ?",
+      "canonical": "0,012 A",
+      "wrong": [
+        "0,12 A",
+        "1,2 A",
+        "0,0012 A",
+        "12 000 A"
+      ],
+      "explanation": "Exercice 17 : 12 mA = 0,012 A. Tableau : 1 A = 1000 mA. Des A vers les mA on multiplie par 1000 (virgule de 3 rangs vers la droite), des mA vers les A on divise par 1000."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "55,1 mA = ?",
+      "canonical": "0,0551 A",
+      "wrong": [
+        "0,0511 A",
+        "0,551 A",
+        "5,51 A",
+        "55 100 A"
+      ],
+      "explanation": "Exercice 14 : 55,1 mA = 0,0551 A (on divise par 1000). Attention, le cahier a écrit 0,0511 A par erreur."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "18,82 mA = ?",
+      "canonical": "0,01882 A",
+      "wrong": [
+        "0,1882 A",
+        "1,882 A",
+        "0,001882 A",
+        "18 820 A"
+      ],
+      "explanation": "Exercice 14 : 18,82 mA = 0,01882 A. Tableau : 1 A = 1000 mA. Des A vers les mA on multiplie par 1000 (virgule de 3 rangs vers la droite), des mA vers les A on divise par 1000."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Qui a donné son nom à l'unité de l'intensité ?",
+      "canonical": "André-Marie Ampère",
+      "wrong": [
+        "Alessandro Volta",
+        "James Watt",
+        "Georg Ohm",
+        "Isaac Newton"
+      ],
+      "explanation": "Biographie du cahier : André-Marie Ampère (1775-1836), savant et physicien français, père de l'électromagnétisme ; son nom a été donné à l'unité."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Qu'a découvert Ampère en 1820 ?",
+      "canonical": "Que deux fils traversés par un courant s'attirent ou se repoussent",
+      "wrong": [
+        "Que la foudre est électrique",
+        "La pile électrique",
+        "L'ampoule à filament",
+        "Que le courant va du − vers le +"
+      ],
+      "explanation": "Biographie : « En 1820 il découvre que 2 fils conducteurs traversés par un courant s'attirent ou se repoussent », d'où la théorie de l'électrodynamique."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "type": "cours",
+      "source": "Quel appareil Ampère a-t-il inventé ?",
+      "canonical": "Le galvanomètre",
+      "wrong": [
+        "La pile électrique",
+        "Le paratonnerre",
+        "L'ampoule électrique",
+        "Le disjoncteur"
+      ],
+      "explanation": "Biographie : « Il invente le galvanomètre ». (La pile : Volta ; le paratonnerre : Franklin.)"
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Qu'est-ce qu'un circuit en série ?",
+      "canonical": "Un circuit où les dipôles forment une seule boucle",
+      "wrong": [
+        "Un circuit à plusieurs boucles reliées par des nœuds",
+        "Un circuit où chaque dipôle est branché directement aux bornes du générateur",
+        "Un circuit sans générateur",
+        "Un circuit où chaque lampe a son propre interrupteur"
+      ],
+      "explanation": "TP : « un générateur, une lampe et un interrupteur formant une seule boucle ». Les dipôles sont les uns à la suite des autres."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Combien de nœuds y a-t-il dans un circuit en série ?",
+      "canonical": "Aucun",
+      "wrong": [
+        "Un",
+        "Deux",
+        "Trois",
+        "Autant que de dipôles"
+      ],
+      "explanation": "Un circuit en série est une seule boucle : pas de point où les fils se séparent, donc aucun nœud."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Dans un circuit en série, l'intensité du courant…",
+      "canonical": "Est la même en tout point",
+      "wrong": [
+        "Est plus grande près du générateur",
+        "Diminue après chaque lampe",
+        "Est la somme des intensités de chaque dipôle",
+        "Est plus grande près de la borne + que près de la borne −"
+      ],
+      "explanation": "Conclusion du TP : « Dans un circuit en série, l'intensité est la même en tout point. » (L'élève avait écrit « plus élevée près du générateur » : c'est faux.)"
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Comment s'appelle la loi de l'intensité dans un circuit en série ?",
+      "canonical": "La loi d'unicité des intensités",
+      "wrong": [
+        "La loi d'additivité des intensités",
+        "La loi d'Ohm",
+        "La loi des nœuds",
+        "La loi de conservation de l'énergie"
+      ],
+      "explanation": "Cours : « C'est la loi d'unicité des intensités dans un circuit en série. » L'additivité, c'est pour la dérivation."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Générateur, lampe et moteur en série : quelle relation entre I_G, I_L et I_M ?",
+      "canonical": "I_G = I_L = I_M",
+      "wrong": [
+        "I_G = I_L + I_M",
+        "I_G > I_L > I_M",
+        "I_L = I_G − I_M",
+        "I_G = I_L × I_M"
+      ],
+      "explanation": "Loi d'unicité : en série, la même intensité partout. Exercice 21 : « I_G = I_L = I_M = 437 mA »."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "TP série : on mesure I1 = 0,17 A, I2 = 0,16 A et I3 = 0,17 A. Que conclure ?",
+      "canonical": "On peut considérer ces valeurs comme égales : I1 = I2 = I3",
+      "wrong": [
+        "I2 est plus basse : la lampe consomme du courant",
+        "L'intensité diminue en s'éloignant du générateur",
+        "I1 + I2 = I3",
+        "L'ampèremètre est mal branché en I2"
+      ],
+      "explanation": "Correction de la question 6 : « On peut considérer ces valeurs comme égales : I1 = I2 = I3. » La petite différence vient de la mesure."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Exercice 21 : lampe et moteur en série, I_G = 437 mA. Quelle intensité traverse le moteur ?",
+      "canonical": "437 mA",
+      "wrong": [
+        "218,5 mA",
+        "874 mA",
+        "0 mA",
+        "4,37 A"
+      ],
+      "explanation": "« D'après la loi d'unicité de l'intensité dans un circuit en série : I_G = I_L = I_M = 437 mA. »"
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Dans un circuit en série, I = 0,25 A entre la pile et la lampe. Combien entre la lampe et le moteur ?",
+      "canonical": "0,25 A",
+      "wrong": [
+        "0,125 A",
+        "0,5 A",
+        "0 A",
+        "250 A"
+      ],
+      "explanation": "Loi d'unicité : la même intensité en tout point d'un circuit en série."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Une guirlande de 3 lampes identiques en série est parcourue par 0,2 A à la prise. Quelle intensité traverse chaque lampe ?",
+      "canonical": "0,2 A",
+      "wrong": [
+        "0,2 A divisé par 3",
+        "0,6 A",
+        "0,2 A dans la première lampe, moins dans les suivantes",
+        "0 A dans la dernière lampe"
+      ],
+      "explanation": "Loi d'unicité : en série, la même intensité traverse chaque lampe (situation de départ du TP : la guirlande de Noël)."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Dans un circuit en série, on mesure I1 = 0,17 A et I2 = 170 mA. Que dire ?",
+      "canonical": "Elles sont égales",
+      "wrong": [
+        "I1 est plus grande",
+        "I2 est 1000 fois plus grande",
+        "On ne peut pas comparer des unités différentes",
+        "L'une des mesures est fausse"
+      ],
+      "explanation": "170 mA = 0,170 A = 0,17 A : c'est la même valeur, comme le veut la loi d'unicité."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "type": "cours",
+      "source": "Circuit en série à une seule boucle : où placer l'ampèremètre pour mesurer l'intensité ?",
+      "canonical": "N'importe où dans la boucle : on trouve la même valeur",
+      "wrong": [
+        "Seulement juste après la borne + du générateur",
+        "Seulement juste avant la lampe",
+        "En dérivation aux bornes de la lampe",
+        "En dérivation aux bornes du générateur"
+      ],
+      "explanation": "TP série : l'ampèremètre placé à trois endroits différents donne la même intensité (loi d'unicité). Il est toujours branché en série."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Qu'est-ce qu'un circuit en dérivation ?",
+      "canonical": "Un circuit à plusieurs boucles, dont les branches sont reliées par des nœuds",
+      "wrong": [
+        "Un circuit où les dipôles forment une seule boucle",
+        "Un circuit où les dipôles sont tous les uns à la suite des autres",
+        "Un circuit qui a deux générateurs",
+        "Un circuit où le courant change de sens"
+      ],
+      "explanation": "Hors cahier (formulation standard) : un circuit en dérivation comporte plusieurs boucles ; une branche principale et des branches dérivées reliées par des nœuds."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Qu'est-ce qu'un nœud ?",
+      "canonical": "Un point de jonction entre les branches du circuit",
+      "wrong": [
+        "L'endroit où l'on branche l'ampèremètre",
+        "La borne + du générateur",
+        "Un fil emmêlé",
+        "Le point où le courant s'arrête"
+      ],
+      "explanation": "TP : « Les points de jonctions entre ces différentes branches sont appelés nœuds. »"
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Qu'est-ce que la branche principale d'un circuit en dérivation ?",
+      "canonical": "La branche qui comporte le générateur",
+      "wrong": [
+        "La branche qui a le plus de lampes",
+        "La branche la plus longue",
+        "La branche où l'on branche l'ampèremètre",
+        "La branche du moteur"
+      ],
+      "explanation": "TP : « La branche principale d'un circuit en dérivation comporte le générateur. »"
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Comment appelle-t-on les branches qui ne comportent pas le générateur ?",
+      "canonical": "Les branches dérivées",
+      "wrong": [
+        "Les branches principales",
+        "Les branches secondaires du générateur",
+        "Les nœuds",
+        "Les boucles en série"
+      ],
+      "explanation": "TP : « Les autres branches du circuit sont appelées branches dérivées. »"
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Dans un circuit en dérivation, l'intensité dans la branche principale…",
+      "canonical": "Est égale à la somme des intensités des branches dérivées",
+      "wrong": [
+        "Est la même que dans chaque branche dérivée",
+        "Est égale à la différence des intensités des branches dérivées",
+        "Est plus petite que dans les branches dérivées",
+        "Est nulle"
+      ],
+      "explanation": "Conclusion du TP : « L'intensité du courant issue de la branche principale est égale à la somme des intensités parcourant les branches dérivées. »"
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Comment s'appelle la loi de l'intensité dans un circuit en dérivation ?",
+      "canonical": "La loi d'additivité des intensités",
+      "wrong": [
+        "La loi d'unicité des intensités",
+        "La loi d'Ohm",
+        "La loi de soustraction des intensités",
+        "La loi des boucles"
+      ],
+      "explanation": "Cours : « c'est la loi d'additivité des intensités dans un circuit en dérivation ». L'unicité, c'est pour la série."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Lampe et moteur en dérivation sur un générateur : quelle relation entre I_G, I_L et I_M ?",
+      "canonical": "I_G = I_L + I_M",
+      "wrong": [
+        "I_G = I_L = I_M",
+        "I_L = I_G + I_M",
+        "I_G = I_L − I_M",
+        "I_G = I_L × I_M"
+      ],
+      "explanation": "TP dérivation, question 6 : I_G = I_L + I_M (loi d'additivité)."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Dans un circuit en dérivation, où l'intensité est-elle la plus grande ?",
+      "canonical": "Dans la branche principale",
+      "wrong": [
+        "C'est la même partout",
+        "Dans la branche dérivée la plus courte",
+        "Dans la branche du moteur",
+        "Dans le nœud"
+      ],
+      "explanation": "QCM p. 133, question 7 : dans un circuit en dérivation, l'intensité est plus grande dans la branche principale."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Une pile alimente deux lampes L1 et L2 en dérivation. L1 est traversée par 0,5 A. L'intensité dans la pile est…",
+      "canonical": "Plus grande que 0,5 A",
+      "wrong": [
+        "Égale à 0,5 A",
+        "Plus petite que 0,5 A",
+        "Égale à 0,25 A",
+        "Nulle"
+      ],
+      "explanation": "QCM p. 133, question 10 : I_pile = I_L1 + I_L2, donc I_pile > 0,5 A."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Exercice 25 : en dérivation, I_L = 110 mA et I_M = 0,32 A. Que vaut I_G ?",
+      "canonical": "430 mA",
+      "wrong": [
+        "110,32 mA",
+        "142 mA",
+        "210 mA",
+        "4,3 A"
+      ],
+      "explanation": "Correction : I_G = I_L + I_M = 110 mA + 0,32 A = 110 mA + 320 mA = 430 mA ou 0,43 A. Il faut mettre les deux dans la même unité avant d'additionner."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "En dérivation, I_G = 0,45 A et I_L = 0,20 A. Que vaut I_M ?",
+      "canonical": "0,25 A",
+      "wrong": [
+        "0,65 A",
+        "0,45 A",
+        "0,20 A",
+        "0,025 A"
+      ],
+      "explanation": "Loi d'additivité : I_G = I_L + I_M, donc I_M = I_G − I_L = 0,45 − 0,20 = 0,25 A."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Trois lampes en dérivation : 0,1 A, 0,2 A et 150 mA. Quelle intensité traverse le générateur ?",
+      "canonical": "0,45 A",
+      "wrong": [
+        "0,3 A",
+        "150,3 mA",
+        "0,2 A",
+        "450 A"
+      ],
+      "explanation": "Loi d'additivité : 0,1 A + 0,2 A + 0,15 A = 0,45 A (150 mA = 0,15 A)."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Deux lampes identiques en dérivation, I_G = 0,6 A. Quelle intensité traverse chaque lampe ?",
+      "canonical": "0,3 A",
+      "wrong": [
+        "0,6 A",
+        "1,2 A",
+        "0,2 A",
+        "0 A"
+      ],
+      "explanation": "Loi d'additivité : I_G = I_1 + I_2 et les lampes sont identiques, donc 0,6 A ÷ 2 = 0,3 A chacune."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Dans une multiprise, comment les appareils sont-ils branchés ?",
+      "canonical": "En dérivation",
+      "wrong": [
+        "En série",
+        "Les uns à la suite des autres, en une seule boucle",
+        "Ni en série ni en dérivation",
+        "En série avec le disjoncteur seulement"
+      ],
+      "explanation": "TP dérivation : « Une multiprise permet de brancher plusieurs appareils en dérivation. »"
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Circuit du TP : une pile, une lampe dans une branche, un moteur dans une autre. Combien de nœuds ?",
+      "canonical": "2",
+      "wrong": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "explanation": "Les deux branches dérivées (lampe, moteur) se séparent en un nœud et se rejoignent en un autre : 2 nœuds."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "Ce même circuit (pile ; lampe et moteur en dérivation) a combien de branches ?",
+      "canonical": "3 : une branche principale et deux branches dérivées",
+      "wrong": [
+        "1 : une seule boucle",
+        "2 : la lampe et le moteur",
+        "4 : deux principales et deux dérivées",
+        "5 : une par fil"
+      ],
+      "explanation": "La branche principale comporte la pile ; la lampe et le moteur sont chacun dans une branche dérivée."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "type": "cours",
+      "source": "TP : I_G = 0,32 A, I_L = 0,16 A, I_M = 0,17 A. Ces mesures vérifient-elles la loi d'additivité ?",
+      "canonical": "Oui : 0,16 + 0,17 = 0,33 A, presque 0,32 A",
+      "wrong": [
+        "Non : I_G devrait être égale à I_L",
+        "Non : il faudrait 0,32 = 0,16 × 0,17",
+        "Oui : les trois valeurs sont égales",
+        "Non : I_M devrait être plus petite que I_L"
+      ],
+      "explanation": "Loi d'additivité I_G = I_L + I_M : 0,16 + 0,17 = 0,33 A, et 0,32 A est mesuré. La petite différence vient de la mesure."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Qu'est-ce qu'une surintensité ?",
+      "canonical": "Une intensité devenue trop importante",
+      "wrong": [
+        "Un courant qui change de sens",
+        "Une pile trop faible",
+        "Un circuit ouvert où le courant ne passe plus",
+        "Une intensité égale dans tout le circuit"
+      ],
+      "explanation": "Cours : « Lorsque l'intensité devient trop importante on parle d'une surintensité. »"
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Comment protège-t-on un circuit d'une surintensité ?",
+      "canonical": "En branchant un coupe-circuit (fusible ou disjoncteur)",
+      "wrong": [
+        "En ajoutant une lampe en dérivation",
+        "En branchant un ampèremètre",
+        "En choisissant un plus grand calibre",
+        "En retirant l'interrupteur"
+      ],
+      "explanation": "Cours : « Pour protéger le circuit, on branche un coupe-circuit (fusible, disjoncteur). » Ajouter une lampe en dérivation augmenterait l'intensité !"
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Lesquels sont des coupe-circuits ?",
+      "canonical": "Le fusible et le disjoncteur",
+      "wrong": [
+        "L'ampèremètre et le voltmètre",
+        "La lampe et le moteur",
+        "La pile et le générateur",
+        "La multiprise et la rallonge"
+      ],
+      "explanation": "Cours : un coupe-circuit, c'est un fusible ou un disjoncteur."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Que fait un fusible en cas de surintensité ?",
+      "canonical": "Il fond et ouvre le circuit",
+      "wrong": [
+        "Il ferme le circuit",
+        "Il garde le courant en trop et laisse passer le reste",
+        "Il augmente la tension",
+        "Il change le sens du courant"
+      ],
+      "explanation": "Cours : « Le fusible fond et ouvre ainsi le circuit. » Le courant ne passe plus."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Quel est le symbole normalisé du fusible ?",
+      "canonical": "Un rectangle traversé par le fil, avec son calibre",
+      "wrong": [
+        "Un cercle avec la lettre A",
+        "Un cercle avec une croix",
+        "Un cercle avec la lettre M",
+        "Deux traits parallèles de longueurs différentes"
+      ],
+      "explanation": "Cours : symbole normalisé du fusible, un rectangle sur le fil, calibre écrit à côté. (Cercle A : ampèremètre ; croix : lampe ; M : moteur ; deux traits : pile.)"
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Un fusible de 1 A est traversé par un courant de 2 A. Que se passe-t-il ?",
+      "canonical": "Il fond et ouvre le circuit",
+      "wrong": [
+        "Il laisse passer 1 A et garde le reste",
+        "Il laisse passer les 2 A",
+        "L'intensité descend à 1 A",
+        "Rien, 2 A c'est faible"
+      ],
+      "explanation": "Activité p. 129, question 2 : un fusible de 1 A traversé par 2 A fond."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Un fusible de 1 A est traversé par un courant de 0,5 A. Que se passe-t-il ?",
+      "canonical": "Il laisse passer le courant",
+      "wrong": [
+        "Il fond",
+        "Il ouvre le circuit",
+        "Il double l'intensité",
+        "Il laisse passer seulement 0,25 A"
+      ],
+      "explanation": "Un fusible laisse passer le courant tant que l'intensité ne dépasse pas son calibre : 0,5 A < 1 A."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Une carte mère supporte au maximum 1 A. Un fusible de 2,5 A la protège-t-il ?",
+      "canonical": "Non : un courant entre 1 A et 2,5 A passerait et détériorerait la carte",
+      "wrong": [
+        "Oui : 2,5 A est plus grand que 1 A, donc il protège mieux",
+        "Oui : il fond dès qu'on dépasse 1 A",
+        "Non : il fondrait tout de suite en fonctionnement normal",
+        "Oui : un fusible protège toujours, quel que soit son calibre"
+      ],
+      "explanation": "Correction : « Un courant d'intensité comprise entre 1 et 2,5 A ne va pas être arrêté par le fusible et va détériorer la carte mère. »"
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Une carte mère fonctionne normalement avec 0,6 A et supporte au maximum 1 A. Quel fusible choisir ?",
+      "canonical": "1 A",
+      "wrong": [
+        "0,5 A",
+        "2,5 A",
+        "5 A",
+        "16 A"
+      ],
+      "explanation": "Pas plus que 1 A (le maximum supporté, c'est le fusible du cahier), mais plus que 0,6 A : un fusible de 0,5 A fondrait en fonctionnement normal."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Un disjoncteur de 16 A ouvre le circuit à partir de…",
+      "canonical": "16 000 mA",
+      "wrong": [
+        "1600 mA",
+        "160 mA",
+        "16 mA",
+        "0,016 mA"
+      ],
+      "explanation": "QCM p. 133, question 4 : 16 A = 16 × 1000 mA = 16 000 mA."
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "On branche de plus en plus d'appareils sur une multiprise. L'intensité dans le fil de la multiprise…",
+      "canonical": "Augmente",
+      "wrong": [
+        "Reste la même",
+        "Diminue",
+        "Se partage et devient plus faible",
+        "Devient nulle"
+      ],
+      "explanation": "Les appareils sont en dérivation : par la loi d'additivité, l'intensité dans le fil (branche principale) est la somme des intensités de tous les appareils. (Hors cahier : lien loi / sécurité.)"
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Pourquoi ne faut-il pas surcharger une multiprise ?",
+      "canonical": "La somme des intensités des appareils peut provoquer une surintensité : le fil chauffe",
+      "wrong": [
+        "Les appareils sont en série et s'éteignent tous",
+        "La tension devient trop faible pour les appareils",
+        "L'intensité se divise et les appareils ne marchent plus",
+        "Le courant change de sens dans le fil"
+      ],
+      "explanation": "Loi d'additivité + surintensité : trop d'appareils en dérivation = trop d'intensité dans le fil commun, risque d'incendie. (Hors cahier : la fiche le demande.)"
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Une multiprise supporte 16 A. On y branche un radiateur (8 A), une bouilloire (9 A) et un chargeur (0,5 A). Que se passe-t-il ?",
+      "canonical": "17,5 A traversent la multiprise : surintensité",
+      "wrong": [
+        "9 A seulement, la plus grande : pas de danger",
+        "8 A, celle du premier appareil : pas de danger",
+        "Chaque appareil prend moins de 16 A : pas de danger",
+        "0,5 A, le courant se partage : pas de danger"
+      ],
+      "explanation": "Loi d'additivité : 8 + 9 + 0,5 = 17,5 A > 16 A. C'est une surintensité : le disjoncteur doit couper. (Hors cahier.)"
+    },
+    {
+      "theme": "4. Surintensité",
+      "type": "cours",
+      "source": "Pourquoi une surintensité est-elle dangereuse ?",
+      "canonical": "Les fils et les appareils chauffent : ils peuvent être détériorés ou prendre feu",
+      "wrong": [
+        "Le courant ne passe plus du tout",
+        "Les lampes éclairent moins",
+        "La pile se recharge trop vite",
+        "Le courant change de sens"
+      ],
+      "explanation": "Activité p. 129 : une intensité trop importante détériore la carte mère. Un fil traversé par une trop forte intensité chauffe : risque d'incendie (hors cahier)."
+    }
+  ]
+}

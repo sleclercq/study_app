@@ -43,6 +43,10 @@ svt/4e/IMG_6165..6168                  SVT 4e, activité 3 « Les séismes » : 
                                        = svt/seismes_qcm.json et seismes_schema.json (+ seismes_schema.jpg)
 svt/specs_seismes.md                   la correction transcrite, les décisions, comment refaire le schéma vierge
 svt/effacer_legendes_seismes.py        efface les légendes de IMG_6168 -> svt/seismes_schema.jpg
+physiquechimie/4e/IMG_6418..6424     physique-chimie 4e, séquence 1 « Intensité du courant électrique » : cours,
+                                       TP série et dérivation, surintensité, fiche d'auto-évaluation, QCM p. 133, exercices
+                                       = physiquechimie/intensite_*.json
+physiquechimie/specs_intensite.md      les corrections transcrites, l'erreur du cahier (ex. 14), le « hors cahier »
 ```
 
 Convention : un dossier par matière ; pour les carnets, un dossier daté par

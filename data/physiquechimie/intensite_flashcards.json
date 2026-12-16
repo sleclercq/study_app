@@ -1,0 +1,182 @@
+{
+  "_notes": [
+    "=== PHYSIQUE-CHIMIE 4e, INTENSITÉ DU COURANT : FLASHCARDS - GUIDE DE MAINTENANCE ===",
+    "",
+    "Séquence 1 « Intensité du courant électrique », cahier photographié le 16/12/2026",
+    "(data/_sources/physiquechimie/4e/IMG_6418 à IMG_6424). Transcription, erreurs du cahier",
+    "et décisions : data/_sources/physiquechimie/specs_intensite.md.",
+    "Le QCM est dans intensite_qcm.json, le circuit à légender dans intensite_schema.json.",
+    "",
+    "LE GUIDE EST LA FICHE D'AUTO-ÉVALUATION DE LA SÉQUENCE : un thème par partie de la fiche.",
+    "Ces cartes sont ce qu'il faut savoir réciter (définitions, lois mot pour mot, méthode).",
+    "",
+    "LES RÉPONSES SONT CELLES DES CORRECTIONS DU CAHIER (rouge, vert), pas les réponses de",
+    "l'élève (bleu). Quelques cartes sont « hors cahier » : la fiche les demande mais le",
+    "cahier ne les écrit pas ; elles le disent dans leur réponse.",
+    "",
+    "FORMAT (kind flashcard) : chaque entrée de 'words' est une carte.",
+    "  theme     : la partie de la fiche d'auto-évaluation",
+    "  source    : la question ; canonical : la réponse",
+    "",
+    "AJOUTER OU CORRIGER : ne jamais changer le slug. Une carte corrigée repart de zéro."
+  ],
+  "slug": "pc_4e_intensite_flashcards",
+  "name": "Physique-chimie - L'intensité : flashcards",
+  "level": "4e",
+  "kind": "flashcard",
+  "sort_order": 70,
+  "color": "#b0662a",
+  "button_label": "Physique-chimie - L'intensité\n(flashcards : définitions et lois à réciter)",
+  "words": [
+    {
+      "theme": "1. Intensité du courant",
+      "source": "Définis l'intensité du courant électrique.",
+      "canonical": "L'intensité correspond à la quantité et la vitesse du courant électrique qui circule en un point donné du circuit en une seconde."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "source": "L'intensité : quelle grandeur, quel symbole, quelle unité ?",
+      "canonical": "Grandeur physique : l'intensité. Symbole de la grandeur : I. Unité : l'ampère, de symbole A."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "source": "Donne le tableau de conversion de l'ampère, des multiples aux sous-multiples.",
+      "canonical": "kA | hA | daA | A | dA | cA | mA. Multiples à gauche de l'ampère, sous-multiples à droite. 1 A = 1000 mA."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "source": "Qui était André-Marie Ampère ?",
+      "canonical": "Un savant et physicien français (1775-1836), père de l'électromagnétisme. En 1820, il découvre que deux fils traversés par un courant s'attirent ou se repoussent (électrodynamique). Il invente le galvanomètre ; son nom a été donné à l'unité de l'intensité."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "source": "Avec quel appareil mesure-t-on une intensité, et comment le branche-t-on ?",
+      "canonical": "Avec un multimètre en mode ampèremètre, branché EN SÉRIE. Sa borne A est reliée du côté de la borne + du générateur, sa borne COM du côté de la borne −."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "source": "Dessine (dans ta tête) le symbole normalisé de l'ampèremètre.",
+      "canonical": "Un cercle avec la lettre A dedans, sur le fil. La borne A est du côté du + du générateur, la borne COM du côté du −."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "source": "Comment choisir le calibre de l'ampèremètre ?",
+      "canonical": "D'abord le calibre le plus grand, pour avoir une approximation de l'intensité. Puis, d'après la valeur affichée, le calibre directement supérieur, pour obtenir la valeur la plus précise."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "source": "L'ampèremètre affiche une valeur négative. Pourquoi ?",
+      "canonical": "Les bornes A et COM sont inversées : le courant entre par COM au lieu d'entrer par A."
+    },
+    {
+      "theme": "1. Intensité du courant",
+      "source": "Que se passe-t-il si le calibre choisi est trop grand ?",
+      "canonical": "La mesure est imprécise (moins de chiffres après la virgule)."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "source": "Qu'est-ce qu'un circuit en série ?",
+      "canonical": "Un circuit où les dipôles sont branchés les uns à la suite des autres : ils forment une seule boucle, sans nœud. (Le cahier dit « formant une seule boucle ».)"
+    },
+    {
+      "theme": "2. Circuit en série",
+      "source": "Énonce la loi de l'intensité dans un circuit en série.",
+      "canonical": "Dans un circuit en série, l'intensité est la même en tout point. C'est la loi d'unicité des intensités dans un circuit en série."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "source": "Loi d'unicité : écris-la avec I_G, I_L et I_M (générateur, lampe, moteur en série).",
+      "canonical": "I_G = I_L = I_M"
+    },
+    {
+      "theme": "2. Circuit en série",
+      "source": "TP : on mesure 0,17 A, 0,16 A et 0,17 A à trois endroits d'un circuit en série. Que conclure ?",
+      "canonical": "On peut considérer ces valeurs comme égales : I1 = I2 = I3. Les petites différences viennent de la mesure."
+    },
+    {
+      "theme": "2. Circuit en série",
+      "source": "Exercice 21 : un moteur et une lampe en série, I_G = 437 mA. Quelle intensité traverse le moteur ?",
+      "canonical": "437 mA (0,437 A) : d'après la loi d'unicité de l'intensité dans un circuit en série, I_G = I_L = I_M = 437 mA."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "source": "Qu'est-ce qu'un circuit en dérivation ?",
+      "canonical": "Un circuit qui comporte plusieurs boucles : une branche principale (avec le générateur) et des branches dérivées, reliées par des nœuds. (Hors cahier : le cahier ne définit que les mots nœud et branche.)"
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "source": "Qu'est-ce que la branche principale d'un circuit en dérivation ?",
+      "canonical": "La branche qui comporte le générateur."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "source": "Qu'est-ce qu'une branche dérivée ?",
+      "canonical": "Toute autre branche du circuit que la branche principale (celle qui n'a pas le générateur)."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "source": "Qu'est-ce qu'un nœud ?",
+      "canonical": "Un point de jonction entre les différentes branches du circuit (au moins trois fils s'y rejoignent)."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "source": "Énonce la loi de l'intensité dans un circuit en dérivation.",
+      "canonical": "L'intensité du courant dans la branche principale est égale à la somme des intensités parcourant les branches dérivées : c'est la loi d'additivité des intensités dans un circuit en dérivation."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "source": "Loi d'additivité : écris-la avec I_G, I_L et I_M (lampe et moteur en dérivation).",
+      "canonical": "I_G = I_L + I_M"
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "source": "Dans un circuit en dérivation, où l'intensité est-elle la plus grande ?",
+      "canonical": "Dans la branche principale (celle du générateur), puisqu'elle est la somme des intensités des branches dérivées."
+    },
+    {
+      "theme": "3. Circuit en dérivation",
+      "source": "Exercice 25 : I_L = 110 mA et I_M = 0,32 A, en dérivation. Calcule I_G.",
+      "canonical": "On met tout dans la même unité : 0,32 A = 320 mA. I_G = I_L + I_M = 110 mA + 320 mA = 430 mA, soit 0,43 A."
+    },
+    {
+      "theme": "4. Surintensité",
+      "source": "Qu'est-ce qu'une surintensité ?",
+      "canonical": "Lorsque l'intensité devient trop importante, on parle d'une surintensité."
+    },
+    {
+      "theme": "4. Surintensité",
+      "source": "Comment protéger un circuit d'une surintensité ?",
+      "canonical": "On branche un coupe-circuit : un fusible ou un disjoncteur. Le fusible fond et ouvre ainsi le circuit."
+    },
+    {
+      "theme": "4. Surintensité",
+      "source": "Quel est le rôle d'un coupe-circuit (fusible, disjoncteur) ?",
+      "canonical": "Ouvrir le circuit quand l'intensité devient trop grande (surintensité), pour que le courant ne passe plus et ne détériore pas les appareils."
+    },
+    {
+      "theme": "4. Surintensité",
+      "source": "Quel est le symbole normalisé du fusible ?",
+      "canonical": "Un petit rectangle traversé par le fil, avec son calibre (par exemple 1 A) écrit à côté."
+    },
+    {
+      "theme": "4. Surintensité",
+      "source": "Une carte mère supporte au maximum 1 A. Un fusible de 2,5 A la protège-t-il ?",
+      "canonical": "Non : un fusible de 2,5 A laisse passer les courants jusqu'à 2,5 A. Un courant compris entre 1 A et 2,5 A ne sera pas arrêté par le fusible et va détériorer la carte mère. Il faut un fusible de 1 A."
+    },
+    {
+      "theme": "4. Surintensité",
+      "source": "Comment choisir le calibre d'un fusible ?",
+      "canonical": "Pas plus grand que l'intensité maximale que supporte l'appareil à protéger (sinon il le laisse détériorer), mais plus grand que l'intensité normale de fonctionnement (sinon il fond tout de suite)."
+    },
+    {
+      "theme": "4. Surintensité",
+      "source": "Relie la loi d'additivité aux règles de sécurité : pourquoi ne faut-il pas surcharger une multiprise ?",
+      "canonical": "Les appareils d'une multiprise sont en dérivation. D'après la loi d'additivité, l'intensité dans le fil de la multiprise est la somme des intensités de tous les appareils. Trop d'appareils = surintensité : le fil chauffe, risque d'incendie. (Hors cahier : la fiche le demande, le cahier ne l'écrit pas.)"
+    },
+    {
+      "theme": "4. Surintensité",
+      "source": "Un disjoncteur de 16 A ouvre le circuit à partir de combien de milliampères ?",
+      "canonical": "16 000 mA (16 A = 16 × 1000 mA)."
+    }
+  ]
+}

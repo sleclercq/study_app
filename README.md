@@ -51,6 +51,8 @@ python3 tools/check_qcm.py
 | 4e | Histoire - Le cours | flashcards du cahier : la question, la réponse, « tu avais la bonne réponse ? » ; les cartes ratées reviennent à la série suivante |
 | 4e | Histoire - Le cours : QCM | 78 questions à 5 réponses sur le chapitre 1, par partie : monarchies, puissances rivales, empires coloniaux, échanges mondiaux, traite et commerce triangulaire |
 | 4e | Latin - Vocabulaire chthonien | l'encadré de la séquence 3 (Catabase), 20 mots dans les deux sens ; le nominatif suffit, l'énoncé complet est montré à la correction |
+| 4e | Physique-chimie - L'intensité : flashcards | 30 cartes sur la séquence 1 : définitions, lois d'unicité et d'additivité, méthode de mesure, surintensité |
+| 4e | Physique-chimie - L'intensité : QCM | questions à 5 réponses par partie de la fiche d'auto-évaluation : mesure et conversions, série, dérivation, surintensité |
 | 4e | SVT - Les séismes : le schéma | le schéma de l'activité 3 sans ses légendes, des numéros à la place : l'enfant écrit les 9 légendes, 3 essais avec indices |
 | 4e | SVT - Les séismes : QCM | 49 questions à 5 réponses sur la correction de l'activité 3 et le bilan : sismographe, sismogrammes, épicentre, foyer, schéma |
 | 1re | NSI - Introduction à Python | QCM à 5 réponses, 309 questions par chapitre : cours, « que donne ce code », « quel code donne ce résultat » |
